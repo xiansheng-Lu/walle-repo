@@ -1,0 +1,20 @@
+{
+ "chassis_lower": 34.6,
+ "chassis_deck": 47.6,
+ "torso": 61.7,
+ "head": 24.0,
+ "neck_fork": 5.2,
+ "track_pod_L": 9.2,
+ "track_pod_R": 9.2,
+ "arm_L": 5.7,
+ "arm_R": 5.7,
+ "battery_tray": 15.4,
+ "tof_bracket_L": 2.9,
+ "tof_bracket_R": 2.9,
+ "eye_L": 3.6,
+ "eye_R": 3.6,
+ "finger_L_a": 0.6,
+ "finger_L_b": 0.6,
+ "finger_R_a": 0.6,
+ "finger_R_b": 0.6
+}
