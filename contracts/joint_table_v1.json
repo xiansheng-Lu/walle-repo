@@ -1,0 +1,381 @@
+{
+  "v": "1.3",
+  "note": "I1 关节表 v1.0（M0 冻结）。pos 单位见 unit 字段；calib 段为出厂默认，实测后写 NVS 覆盖，不改本文件。 | v1.1（interface-baseline v3）：轮径 23、30.45 计/mm、lookahead 42、brake_delay 23、mass 620g、舵机静态 8mA、tof_min_range 40 | v1.2（interface-baseline v3.1 / RFC-15+16）：safety 段删 edge_clear 与 20mm 判据，改 r_ref 相对判据 + 前进配额 | v1.3（interface-baseline v3.2 / R3~R5）：加 tof_invalid_fault_ms 900（互检长窗，只延后 0x0206 上报）、dir_ban_clear_turn_deg / dir_ban_geo_clear / dir_ban_fault_clear（禁行双性质解除矩阵）、tof_ref_mm 取两前较小者且 250 饱和（I2 v1.3）",
+  "limits": {
+    "vmax_policy": "任何关节角速度不得超过 vmax；dur < |delta|/vmax 时固件自动延长 dur",
+    "soft_limit_margin_deg": 3,
+    "eye_ahead_ms": 80,
+    "pwm": {
+      "freq_hz": 50,
+      "resolution_bits": 14,
+      "period_us": 20000
+    }
+  },
+  "joints": [
+    {
+      "id": "J1",
+      "name": "neck_yaw",
+      "type": "servo",
+      "servo": "9g_digital_metal",
+      "ch": 0,
+      "gpio": 4,
+      "unit": "deg",
+      "min": -77,
+      "max": 77,
+      "mech_min": -80,
+      "mech_max": 80,
+      "vmax": 120,
+      "acc": 400,
+      "home": 0,
+      "t_0_60": [
+        0.5,
+        1.0
+      ],
+      "calib": {
+        "us_min": 700,
+        "us_max": 2300,
+        "dir": 1,
+        "us_home": 1500,
+        "deadband_us": 3
+      },
+      "torque_req_nm": 0.124,
+      "torque_avail_nm": 0.18,
+      "notes": "0→60° 用时必须落在 0.5~1.0s；快于 0.4s 判不合格",
+      "static_current_ma": 8
+    },
+    {
+      "id": "J2",
+      "name": "neck_pitch",
+      "type": "servo",
+      "servo": "9g_digital_metal",
+      "ch": 1,
+      "gpio": 5,
+      "unit": "deg",
+      "min": -17,
+      "max": 27,
+      "mech_min": -20,
+      "mech_max": 30,
+      "vmax": 90,
+      "acc": 300,
+      "home": 0,
+      "t_0_30": [
+        0.4,
+        0.8
+      ],
+      "calib": {
+        "us_min": 780,
+        "us_max": 2220,
+        "dir": 1,
+        "us_home": 1500,
+        "deadband_us": 3
+      },
+      "torque_req_nm": 0.141,
+      "torque_avail_nm": 0.18,
+      "notes": "负=低头。头部重心偏距须 ≤10mm，否则扭矩余量仅 28%",
+      "static_current_ma": 8
+    },
+    {
+      "id": "J3",
+      "name": "eye_l_pitch",
+      "type": "servo",
+      "servo": "4.3g_digital",
+      "ch": 2,
+      "gpio": 6,
+      "unit": "deg",
+      "min": -13,
+      "max": 13,
+      "mech_min": -15,
+      "mech_max": 15,
+      "vmax": 300,
+      "acc": 1200,
+      "home": 0,
+      "t_reach_max_s": 0.2,
+      "calib": {
+        "us_min": 1100,
+        "us_max": 1900,
+        "dir": 1,
+        "us_home": 1500,
+        "deadband_us": 2
+      },
+      "notes": "必须早于 J1/J2 到位 ≥80ms；与 J4 光轴平行度 ≤1.5°",
+      "static_current_ma": 8
+    },
+    {
+      "id": "J4",
+      "name": "eye_r_pitch",
+      "type": "servo",
+      "servo": "4.3g_digital",
+      "ch": 3,
+      "gpio": 7,
+      "unit": "deg",
+      "min": -13,
+      "max": 13,
+      "mech_min": -15,
+      "mech_max": 15,
+      "vmax": 300,
+      "acc": 1200,
+      "home": 0,
+      "t_reach_max_s": 0.2,
+      "calib": {
+        "us_min": 1100,
+        "us_max": 1900,
+        "dir": -1,
+        "us_home": 1500,
+        "deadband_us": 2
+      },
+      "notes": "dir=-1：左右眼镜像安装，出厂须用激光笔工装标定平行度",
+      "static_current_ma": 8
+    },
+    {
+      "id": "J5",
+      "name": "shoulder_l",
+      "type": "servo",
+      "servo": "9g_digital_metal",
+      "ch": 4,
+      "gpio": 15,
+      "unit": "deg",
+      "min": 2,
+      "max": 88,
+      "mech_min": 0,
+      "mech_max": 90,
+      "vmax": 150,
+      "acc": 500,
+      "home": 2,
+      "t_reach_max_s": 0.6,
+      "calib": {
+        "us_min": 600,
+        "us_max": 2400,
+        "dir": 1,
+        "us_home": 620,
+        "deadband_us": 3
+      },
+      "notes": "0°=贴身 90°=水平",
+      "static_current_ma": 8
+    },
+    {
+      "id": "J6",
+      "name": "shoulder_r",
+      "type": "servo",
+      "servo": "9g_digital_metal",
+      "ch": 5,
+      "gpio": 16,
+      "unit": "deg",
+      "min": 2,
+      "max": 88,
+      "mech_min": 0,
+      "mech_max": 90,
+      "vmax": 150,
+      "acc": 500,
+      "home": 2,
+      "t_reach_max_s": 0.6,
+      "calib": {
+        "us_min": 600,
+        "us_max": 2400,
+        "dir": -1,
+        "us_home": 2380,
+        "deadband_us": 3
+      },
+      "notes": "dir=-1 镜像",
+      "static_current_ma": 8
+    },
+    {
+      "id": "J7",
+      "name": "grip_l",
+      "type": "servo",
+      "servo": "4.3g_digital",
+      "ch": 6,
+      "gpio": 17,
+      "unit": "mm",
+      "min": 1,
+      "max": 19,
+      "mech_min": 0,
+      "mech_max": 20,
+      "vmax": 40,
+      "acc": 150,
+      "home": 19,
+      "t_reach_max_s": 0.5,
+      "calib": {
+        "us_min": 900,
+        "us_max": 2100,
+        "dir": 1,
+        "us_home": 2100,
+        "deadband_us": 2
+      },
+      "grip_force_max_n": 3.0,
+      "force_limit": {
+        "pwm_pct": 40,
+        "current_ma": 350,
+        "watchdog_ms": 300
+      },
+      "notes": "夹持力靠 PWM 限幅 + 1mm 硅胶指尖；需用测力计标定",
+      "static_current_ma": 8
+    },
+    {
+      "id": "J8",
+      "name": "grip_r",
+      "type": "servo",
+      "servo": "4.3g_digital",
+      "ch": 7,
+      "gpio": 18,
+      "unit": "mm",
+      "min": 1,
+      "max": 19,
+      "mech_min": 0,
+      "mech_max": 20,
+      "vmax": 40,
+      "acc": 150,
+      "home": 19,
+      "t_reach_max_s": 0.5,
+      "calib": {
+        "us_min": 900,
+        "us_max": 2100,
+        "dir": -1,
+        "us_home": 900,
+        "deadband_us": 2
+      },
+      "grip_force_max_n": 3.0,
+      "force_limit": {
+        "pwm_pct": 40,
+        "current_ma": 350,
+        "watchdog_ms": 300
+      },
+      "notes": "dir=-1 镜像",
+      "static_current_ma": 8
+    },
+    {
+      "id": "M1",
+      "name": "track_l",
+      "type": "motor",
+      "motor": "n20_6v_1_50_enc",
+      "pwm": "mcpwm0",
+      "gpio_pwm": [
+        9,
+        10
+      ],
+      "unit": "mm/s",
+      "vmax": 110,
+      "amax": 300,
+      "min": -110,
+      "max": 110,
+      "encoder": {
+        "ppr": 11,
+        "quad": 4,
+        "gear": 50,
+        "cpr": 2200,
+        "counts_per_mm": 30.45
+      },
+      "wheel_dia_mm": 23,
+      "stall_current_ma": 900,
+      "notes": "速度环 50Hz；编码器有指令无脉冲 = 堵转；wheel_dia_mm=23 与 chassis.wheel_diameter_mm 一致，里程/转速一律按 23mm 算",
+      "static_current_ma": 8
+    },
+    {
+      "id": "M2",
+      "name": "track_r",
+      "type": "motor",
+      "motor": "n20_6v_1_50_enc",
+      "pwm": "mcpwm1",
+      "gpio_pwm": [
+        11,
+        12
+      ],
+      "unit": "mm/s",
+      "vmax": 110,
+      "amax": 300,
+      "min": -110,
+      "max": 110,
+      "encoder": {
+        "ppr": 11,
+        "quad": 4,
+        "gear": 50,
+        "cpr": 2200,
+        "counts_per_mm": 30.45
+      },
+      "wheel_dia_mm": 23,
+      "stall_current_ma": 900,
+      "notes": "dir=-1 由接线决定，固件只用 cpr 正负校正；wheel_dia_mm=23 与 chassis.wheel_diameter_mm 一致，里程/转速一律按 23mm 算",
+      "static_current_ma": 8
+    }
+  ],
+  "chassis": {
+    "track_gauge_mm": 88,
+    "wheelbase_mm": 65,
+    "length_mm": 130,
+    "width_mm": 100,
+    "mass_g": 620,
+    "vmax_mps": 0.11,
+    "amax_mps2": 0.3,
+    "brake_decel_mps2": 3.0,
+    "note": "track_gauge 需 M1 实测后填入 NVS；odometry 用它算 yaw；M1/M2.wheel_dia_mm 必须与 wheel_diameter_mm 同为 23（v1.3 修正）",
+    "wheel_diameter_mm": 23,
+    "counts_per_mm": 30.45,
+    "counts_per_rev": 2200
+  },
+  "safety": {
+    "edge_stop_mm": 30,
+    "lookahead_mm": 42,
+    "brake_delay_ms": 23,
+    "tof_ref_mm": 66.25,
+    "tof_ref_learn": "boot_median_5",
+    "edge_rise_mm": 40,
+    "edge_rise_frames": 2,
+    "edge_abs_mm": 150,
+    "edge_abs_guard_ref_mm": 120,
+    "obstacle_fall_mm": -40,
+    "tof_valid_mm": [
+      40,
+      400
+    ],
+    "reverse_vmax_mps": 0.05,
+    "reverse_max_mm": 40,
+    "fwd_burst_max": 2,
+    "fwd_burst_clear_s": 30,
+    "fwd_burst_clear_turn_deg": 45,
+    "arm_clears_fwd_burst": false,
+    "rotate_requires_all_ground": true,
+    "move_max_mm_per_cmd": 200,
+    "battery_no_move_pct": 8,
+    "battery_warn_pct": 15,
+    "battery_shutdown_pct": 3,
+    "tof_min_range_mm": 40,
+    "tof_geometry": {
+      "h_mm": 28.0,
+      "theta_deg": 25.0,
+      "spot_mm": 42.0,
+      "slant_on_table_mm": 66.25,
+      "lens_setback_mm": 18.05,
+      "confirm_ms": 23,
+      "ir_confirm_ms": 3,
+      "backoff_mm": 20,
+      "vmax_safe_mps": 0.08,
+      "vmax_glass_mps": 0.06,
+      "note": "RFC-15：c = sqrt(r^2-h^2)-s 与 edge_clear_mm 已删除；判据只用 Δr、绝对 150mm、无效帧、Δr<-40。v3.2：互检 900ms 只延后故障上报，停车/禁行仍在 23ms"
+    },
+    "lookahead_note": "光斑 42mm = 车体前缘前；斜距 66.25mm 才是 ToF 读数",
+    "tof_invalid_fault_ms": 900,
+    "dir_ban_clear_turn_deg": 45,
+    "dir_ban_geo_clear": [
+      "backoff_done",
+      "turn_45",
+      "quiet_30s"
+    ],
+    "dir_ban_fault_clear": [
+      "power_cycle",
+      "selfcheck_pass"
+    ],
+    "tof_ref_report": {
+      "rule": "两前 ToF 的 r_ref 取较小者",
+      "range": [
+        0,
+        250
+      ],
+      "saturate_above_mm": 250,
+      "reserved": [
+        251,
+        254
+      ],
+      "unlearned": 255,
+      "note": "规则1/2 内部一律用每颗自己的 r_ref，不读这个上报字节"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "walle/contracts/vision_result_v1.schema.json",
+  "title": "VisionResult v1 — 视觉结果（vision 进程 → core，Unix socket JSONL）",
+  "description": "只传结构化结果，不含任何图像数据（隐私 + 带宽）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "ts_mono_us", "frame_id", "n_faces", "faces"],
+  "properties": {
+    "v": { "type": "integer", "const": 1 },
+    "ts_mono_us": {
+      "type": "integer",
+      "description": "采集时刻（CLOCK_MONOTONIC，µs）。不是处理完成时刻——延迟统计要用采集时刻"
+    },
+    "frame_id": { "type": "integer", "minimum": 0 },
+    "n_faces": { "type": "integer", "minimum": 0, "maximum": 10 },
+    "latency_ms": { "type": "integer", "description": "本帧处理耗时（检测+跟踪），用于 §6.9 的资源监控" },
+    "gaze_ok": { "type": "boolean", "description": "false 表示画面过暗/过曝/被遮挡，本帧结果不可用于认人" },
+    "faces": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["track_id", "bbox", "score"],
+        "properties": {
+          "track_id": { "type": "integer", "minimum": 0, "description": "跟踪 ID，同一人在连续帧内保持稳定" },
+          "bbox": {
+            "type": "array",
+            "items": { "type": "number", "minimum": 0, "maximum": 1 },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "归一化 [x, y, w, h]，原点左上"
+          },
+          "score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "landmarks": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "array",
+              "items": { "type": "number" },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "description": "5 点（左眼/右眼/鼻尖/左嘴角/右嘴角），归一化"
+          },
+          "identity": {
+            "type": ["string", "null"],
+            "maxLength": 8,
+            "description": "认出的名字；陌生人为 null（不许猜）"
+          },
+          "sim": { "type": "number", "minimum": -1, "maximum": 1, "description": "最高余弦相似度" },
+          "status": {
+            "type": "string",
+            "enum": ["known", "stranger", "unknown"],
+            "description": "known=过阈值且过 margin；stranger=有底库但未过阈；unknown=底库为空"
+          },
+          "attrs": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "glasses": { "type": ["boolean", "null"] },
+              "cloth": {
+                "type": ["string", "null"],
+                "enum": ["米黄", "白", "黑", "灰", "蓝", "红", "绿", "其他", null]
+              }
+            }
+          },
+          "quality": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "face_px": { "type": "integer" },
+              "blur_var": { "type": "number" },
+              "yaw_deg": { "type": "number" },
+              "registrable": { "type": "boolean", "description": "是否满足注册质量门（§6.5）" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

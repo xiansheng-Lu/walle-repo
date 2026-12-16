@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# ESP-IDF 构建产物（保留 sdkconfig.defaults）
+build/
+sdkconfig
+sdkconfig.old
+
+# 主机测试产物
+*.out
+*.o
+
+# 运行日志与采集数据
+logs/*.mcap
+logs/*.jsonl
+
+# 压缩包与系统文件
+*.zip
+.DS_Store
+Thumbs.db

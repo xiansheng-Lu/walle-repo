@@ -1,0 +1,111 @@
+{
+  "v": 1,
+  "kind": "local_commands",
+  "frozen_by": "perception-design.md §7.3（M0 冻结；走 RFC 可增条目）",
+  "note": "识别在 ESP32 MultiNet（离线）；本文件定义语义与动作映射，由 Pi 编译成 MotionScript。L4 只开 C5/C6/C7/C1 四条（降误识别）。",
+  "l4_subset": ["C5", "C6", "C7", "C1"],
+  "keyword_fallback_note": "L2b：ASR 可用但 LLM 不可用时，用 synonyms 做关键词匹配（2 字模糊容错），命中即执行；不是离线对话。",
+  "commands": {
+    "C1": {
+      "name": "过来",
+      "synonyms": ["过来", "过来呀", "靠近点", "往前"],
+      "plan": [
+        { "stage": "emotion", "value": "alert", "wait_ms": 300 },
+        { "stage": "move", "value": "forward", "limit_mm": 200 },
+        { "stage": "emotion", "value": "idle", "wait_ms": 200 }
+      ],
+      "sfx": "F6",
+      "precond": ["down_all8_green", "tof_ref_learned", "no_edge_event_30s", "battery_gt_8pct", "not_charging_move", "not_speaking"],
+      "max_step_mm": 200,
+      "accept": "前进 150~200mm 后停；不越界、不压边缘",
+      "reject_feedback": { "gesture": "shake", "led": { "mode": "flash", "bri": 0.6, "times": 2, "interval_ms": 120 } }
+    },
+    "C2": {
+      "name": "转一圈",
+      "synonyms": ["转一圈", "转个圈", "转一下"],
+      "plan": [
+        { "stage": "emotion", "value": "alert", "wait_ms": 300 },
+        { "stage": "move", "value": "spin", "limit_deg": 360 },
+        { "stage": "emotion", "value": "happy", "wait_ms": 0 }
+      ],
+      "sfx": "F8",
+      "precond": ["down_all8_green", "battery_gt_8pct", "not_charging_move", "not_speaking"],
+      "accept": "原地 360° ≤6s，朝向偏差 ≤8°（FR-02）",
+      "reject_feedback": { "gesture": "shake", "sfx": "F2" }
+    },
+    "C3": {
+      "name": "看看我",
+      "synonyms": ["看看我", "看我", "抬头", "看着我"],
+      "plan": [
+        { "stage": "emotion", "value": "recognize", "wait_ms": 0 },
+        { "stage": "note", "value": "无底库命中时降级为 alert + J2→+18" }
+      ],
+      "sfx": "F3",
+      "precond": ["camera_window_open"],
+      "accept": "抬头 + LED 最亮 ≤0.8s；认出时叠加叫名字",
+      "reject_feedback": { "gesture": "shake", "sfx": "F2" }
+    },
+    "C4": {
+      "name": "挥手",
+      "synonyms": ["挥手", "挥挥手", "打招呼", "挥一下"],
+      "plan": [
+        { "stage": "emotion", "value": "happy", "wait_ms": 0 },
+        { "stage": "gesture", "value": "wave3", "wait_ms": 0 }
+      ],
+      "sfx": "F8",
+      "precond": [],
+      "accept": "3 次往复 ≤2.5s（FR-18）",
+      "reject_feedback": { "gesture": "shrug" }
+    },
+    "C5": {
+      "name": "停下",
+      "synonyms": ["停下", "别动", "停", "停一下", "不要动"],
+      "plan": [
+        { "stage": "stop_all", "value": true },
+        { "stage": "emotion", "value": "idle", "wait_ms": 0 }
+      ],
+      "sfx": null,
+      "precond": [],
+      "accept": "≤300ms 停住（含减速）；优先级 80，可打断任何说话动作",
+      "reject_feedback": null
+    },
+    "C6": {
+      "name": "睡觉",
+      "synonyms": ["睡觉", "睡吧", "休息", "晚安"],
+      "plan": [
+        { "stage": "emotion", "value": "sad", "wait_ms": 0 },
+        { "stage": "led", "value": "off", "wait_ms": 1400 },
+        { "stage": "camera", "value": "off", "wait_ms": 1500 }
+      ],
+      "sfx": "F7",
+      "precond": [],
+      "accept": "3s 内静止；不再响应单声「瓦力」，只响应「起床」或「瓦力瓦力」（产品 §5.5）",
+      "reject_feedback": null
+    },
+    "C7": {
+      "name": "起床",
+      "synonyms": ["起床", "醒醒", "起来", "早上好"],
+      "plan": [
+        { "stage": "emotion", "value": "alert", "wait_ms": 0 },
+        { "stage": "led", "value": "ramp_up", "wait_ms": 0 },
+        { "stage": "camera", "value": "on", "wait_ms": 300 }
+      ],
+      "sfx": "F6",
+      "precond": [],
+      "accept": "2s 内抬头亮灯（短版开机序列，FR-37 的开机动作子集）",
+      "reject_feedback": null
+    },
+    "C8": {
+      "name": "你好",
+      "synonyms": ["你好", "嗨", "在吗", "哈喽"],
+      "plan": [
+        { "stage": "emotion", "value": "happy", "wait_ms": 0 },
+        { "stage": "gesture", "value": "wave", "wait_ms": 0 }
+      ],
+      "sfx": "F8",
+      "precond": [],
+      "accept": "1.2s 内完成；挥手 1 次",
+      "reject_feedback": { "gesture": "shrug" }
+    }
+  }
+}

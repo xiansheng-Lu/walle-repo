@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "kind": "table_presets",
+  "frozen_by": "perception-design.md §6.8①（对齐 interface-baseline v3.1 / I1 v1.2）",
+  "note": "只定义分类与限速。边缘/障碍的判据常量随 I1 v1.2 的 safety 段冻结在 MCU，本文件刻意不携带任何距离阈值，避免与固件漂移。ToF 状态只用 tof_min_mm / tof_ref_mm（I2 v1.2），仅供诊断与 UI。",
+  "categories": ["solid", "glass", "soft", "unknown"],
+  "presets": {
+    "light_wood":  { "category": "solid",   "v_max_mm_s": 110, "allow_move": true,  "allow_spin": true,  "note": "默认 / 验收场地" },
+    "white_matte": { "category": "solid",   "v_max_mm_s": 110, "allow_move": true,  "allow_spin": true,  "note": "白色哑光，回波偏强" },
+    "glass":       { "category": "glass",   "v_max_mm_s": 60,  "allow_move": true,  "allow_spin": false, "note": "玻璃可能被 ToF 穿过；靠 r_ref 相对判据兜底" },
+    "dark_cloth":  { "category": "soft",    "v_max_mm_s": 0,   "allow_move": false, "allow_spin": false, "note": "只演示说话与表情" },
+    "unknown":     { "category": "unknown", "v_max_mm_s": 0,   "allow_move": false, "allow_spin": false, "note": "自检失败：LED 报警 + 预合成语音" }
+  }
+}

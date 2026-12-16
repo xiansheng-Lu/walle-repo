@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "walle/contracts/motion_script_v1.schema.json",
+  "title": "MotionScript v1 — 动作脚本（Pi → MCU，0x01 报文 payload）",
+  "description": "编译器产物。t_ref=audio_start 时，MCU 以「已播放 TTS 样本数/24000」为时间原点排程，保证动作与声音同拍。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "script_id", "t_ref", "priority", "segments"],
+  "properties": {
+    "v": { "type": "integer", "const": 1 },
+    "script_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8,32}$",
+      "description": "单调递增或 uuid；MCU 丢弃重复与回退的 script_id（防乱序执行旧动作）"
+    },
+    "t_ref": {
+      "type": "string",
+      "enum": ["now", "audio_start"],
+      "description": "now=收到即执行；audio_start=以音频首样本为原点。缺省按 now 处理（向后兼容，RFC R-1）"
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 100,
+      "description": "10 idle / 30 walk / 40 listen / 45 think / 50 说话动作 / 55 offline / 60 alert / 70 recognize / 80 打断 / 90 edge_warn / 100 急停"
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["joint", "to", "t_start", "dur"],
+        "properties": {
+          "joint": {
+            "type": "string",
+            "enum": ["J1", "J2", "J3", "J4", "J5", "J6", "J7", "J8", "M1", "M2"]
+          },
+          "to": {
+            "type": "number",
+            "description": "目标值：J1~J6 为 deg，J7/J8 为 mm 开口，M1/M2 为 m/s"
+          },
+          "t_start": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "ms，相对 t_ref。非负（负数关键帧会被 MCU 丢弃，这是「眼睛先行减 100ms」必须配合 max(0,…) 的原因）"
+          },
+          "dur": {
+            "type": "integer",
+            "minimum": 40,
+            "maximum": 4000,
+            "description": "ms。必须满足 dur >= |Δ|/vmax（由 Pi 侧限速器保证，MCU 会再 clamp 一次）"
+          },
+          "easing": {
+            "type": "string",
+            "enum": ["scurve", "linear"],
+            "default": "scurve"
+          },
+          "gain": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 1.0,
+            "default": 1.0,
+            "description": "该段的额外幅度系数（一般不用，intensity 已在 Pi 侧乘过）"
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "来源标记，如 emotion:happy/gesture:wave；仅用于日志"
+    },
+    "pose_from": {
+      "type": "object",
+      "additionalProperties": { "type": "number" },
+      "description": "交接用的实际位姿（从 STATE 读，≤50ms 陈旧）。抢占时新动作从这里起手，不许瞬移"
+    },
+    "transition_ms": {
+      "type": "integer",
+      "minimum": 80,
+      "default": 80,
+      "description": "抢占过渡段长度，下限 80ms"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "walle/contracts/model_output_v1.schema.json",
+  "title": "ModelOutput v1 — 大模型输出契约（冻结）",
+  "description": "字段顺序即输出顺序要求：say 必须最先输出（TTS 早启依赖它）。模型永远拿不到关节角度字段。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "say", "emotion"],
+  "properties": {
+    "v": {
+      "type": "integer",
+      "const": 1
+    },
+    "say": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "≤30 个汉字、≤2 句；禁止 Markdown / 列表 / 编号。校验层会按 30 字与 2 句截断。"
+    },
+    "emotion": {
+      "type": "string",
+      "enum": [
+        "idle", "alert", "listen", "think", "happy", "shy",
+        "confused", "sad", "recognize", "walk", "edge_warn", "offline"
+      ],
+      "description": "12 条白名单。非法值映射到 idle（见 perception-design.md §4.3）。"
+    },
+    "intensity": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.0,
+      "default": 0.6,
+      "description": "只缩放动作幅度，不缩放时长。clamp 到 [0.1, 1.0]。"
+    },
+    "gaze": {
+      "type": "string",
+      "enum": ["user_face", "away", "down", "camera", "none"],
+      "default": "user_face"
+    },
+    "gesture": {
+      "type": "string",
+      "enum": ["none", "wave", "nod", "shake", "look_away", "shrug", "lean_in", "grab_attempt", "settle"],
+      "default": "settle",
+      "description": "8 条白名单 + none。"
+    },
+    "move": {
+      "type": "string",
+      "enum": ["none", "forward", "back", "turn_left", "turn_right", "spin", "approach_edge"],
+      "default": "none",
+      "description": "只有方向，没有距离/速度。实际距离与速度由本地安全策略决定（≤200mm）。"
+    },
+    "memory_write": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "maxLength": 8 },
+        "note": { "type": "string", "maxLength": 20 }
+      },
+      "description": "证件号/电话/住址类内容在写入前过滤（perception-design.md §4.6）。"
+    }
+  },
+  "$comment": "硬边界：本 schema 中不存在 joint_angle / angle / servo / position 等字段；additionalProperties:false 保证模型幻觉的字段被丢弃（架构 A9）。"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "s3_two_faces",
+  "note": "两个人：一个已注册、一个陌生人（测人数与误认）",
+  "fps": 15,
+  "duration_ms": 20000,
+  "hfov_deg": 102.0,
+  "tracks": [
+    {
+      "tid": 1,
+      "person": "阿May",
+      "glasses": false,
+      "cloth": "红",
+      "h": 0.32,
+      "keys": [[0, 0.38, 0.44, 0.16]]
+    },
+    {
+      "tid": 2,
+      "person": null,
+      "glasses": true,
+      "cloth": "灰",
+      "h": 0.30,
+      "keys": [[0, 0.66, 0.47, 0.15]]
+    }
+  ]
+}

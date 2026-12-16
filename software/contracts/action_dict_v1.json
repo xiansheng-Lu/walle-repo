@@ -1,0 +1,283 @@
+{
+  "v": 1,
+  "kind": "action_dict",
+  "frozen_by": "perception-design.md §5.2（M0 冻结；M3 后按产品 §7.1 不再变更）",
+  "look_ahead_ms": 100,
+  "joint_home": { "J1": 0, "J2": 0, "J3": 0, "J4": 0, "J5": 2, "J6": 2, "J7": 19, "J8": 19 },
+  "joint_table_ref": "tech-architecture-v2.md 附录 A（I1）",
+  "meta": {
+    "units": { "J1": "deg", "J2": "deg", "J3": "deg", "J4": "deg", "J5": "deg", "J6": "deg", "J7": "mm", "J8": "mm" },
+    "gaze_head_rule": "gaze != none 的情绪，其 J1/J2 的 t_start 必须 >= look_ahead_ms（否则眼睛先行会被 clamp 吃掉）",
+    "intensity_rule": "intensity 只缩放幅度（相对 home 的偏移），不缩放 dur、不放大 vmax",
+    "easing": "全部 scurve；in/out 各占 dur 的 20%",
+    "expr": "to 可以是数字（绝对角度/mm），也可以是字符串表达式：base（当前 base 目标）、base+N、bearing_clamp(N)（面向人脸/声源方位并限幅）"
+  },
+
+  "emotions": {
+    "idle": {
+      "priority": 10, "duration_ms": 0, "loop": true, "gaze": "none",
+      "led": { "mode": "breath", "bri": 0.30, "hz": 0.3 },
+      "sfx": null,
+      "segments": [ { "joint": "J2", "to": -2, "t_start": 0, "dur": 400 } ],
+      "micro": { "joint": "J1", "every_ms": [3000, 5000], "deg": 3, "dur": 600 },
+      "accept": "无外部刺激时不得出现 >10° 动作；微扫视 1 次/3~5s（FR-14）"
+    },
+    "alert": {
+      "priority": 60, "duration_ms": 400, "loop": false, "gaze": "user_face",
+      "led": { "mode": "steady", "bri": 1.0 },
+      "sfx": "F6",
+      "segments": [
+        { "joint": "J3", "to": 6, "t_start": 0, "dur": 120 },
+        { "joint": "J4", "to": 6, "t_start": 0, "dur": 120 },
+        { "joint": "J2", "to": 15, "t_start": 100, "dur": 450 },
+        { "joint": "J1", "to": "bearing_clamp(40)", "t_start": 150, "dur": 600 }
+      ],
+      "accept": "被叫到 → ≤0.4s 出现可观察动作；LED 与头部起手差 ≤60ms"
+    },
+    "listen": {
+      "priority": 40, "duration_ms": 0, "loop": true, "gaze": "user_face",
+      "led": { "mode": "steady", "bri": 0.60 },
+      "sfx": null,
+      "segments": [
+        { "joint": "J3", "to": 5, "t_start": 0, "dur": 120 },
+        { "joint": "J4", "to": 5, "t_start": 0, "dur": 120 },
+        { "joint": "J2", "to": 6, "t_start": 100, "dur": 500 }
+      ],
+      "micro": { "joint": "J2", "every_ms": [2000, 3000], "deg": 4, "dur": 350 },
+      "accept": "用户主观\"它在听\" ≥4/5；点头幅度 ≤6°，不打断用户"
+    },
+    "think": {
+      "priority": 45, "duration_ms": 1200, "loop": false, "gaze": "down",
+      "led": { "mode": "breath", "bri": 0.50, "hz": 0.4 },
+      "sfx": "F1",
+      "segments": [
+        { "joint": "J3", "to": 8, "t_start": 0, "dur": 200 },
+        { "joint": "J4", "to": 8, "t_start": 0, "dur": 200 },
+        { "joint": "J2", "to": -3, "t_start": 100, "dur": 400 },
+        { "joint": "J1", "to": 7, "t_start": 100, "dur": 600 }
+      ],
+      "accept": "盲测 ≥2/3 认出\"在思考\"；幅度小但停顿明显"
+    },
+    "happy": {
+      "priority": 50, "duration_ms": 600, "loop": false, "gaze": "user_face",
+      "led": { "mode": "flash", "bri": 1.0, "times": 2, "interval_ms": 100 },
+      "sfx": "F8",
+      "segments": [
+        { "joint": "J3", "to": 6, "t_start": 0, "dur": 100 },
+        { "joint": "J4", "to": 6, "t_start": 0, "dur": 100 },
+        { "joint": "J2", "to": 4, "t_start": 100, "dur": 180 },
+        { "joint": "J2", "to": -4, "t_start": 300, "dur": 180 },
+        { "joint": "J2", "to": 0, "t_start": 480, "dur": 180 },
+        { "joint": "J5", "to": 20, "t_start": 100, "dur": 300 },
+        { "joint": "J6", "to": 20, "t_start": 100, "dur": 300 },
+        { "joint": "J5", "to": 2, "t_start": 500, "dur": 250 },
+        { "joint": "J6", "to": 2, "t_start": 500, "dur": 250 }
+      ],
+      "accept": "盲测识别；LED 闪烁与点头同拍（误差 ≤60ms）"
+    },
+    "shy": {
+      "priority": 50, "duration_ms": 1000, "loop": false, "gaze": "away",
+      "led": { "mode": "steady", "bri": 0.40 },
+      "sfx": "F7",
+      "segments": [
+        { "joint": "J3", "to": -4, "t_start": 0, "dur": 120 },
+        { "joint": "J4", "to": -4, "t_start": 0, "dur": 120 },
+        { "joint": "J2", "to": -10, "t_start": 100, "dur": 500 },
+        { "joint": "J1", "to": 15, "t_start": 150, "dur": 700 },
+        { "joint": "J5", "to": 2, "t_start": 100, "dur": 400 },
+        { "joint": "J6", "to": 2, "t_start": 100, "dur": 400 }
+      ],
+      "accept": "盲测 ≥2/3；时长必须 ≥ happy 的 1.5 倍（慢）"
+    },
+    "confused": {
+      "priority": 50, "duration_ms": 900, "loop": false, "gaze": "user_face",
+      "led": { "mode": "flash", "bri": 0.60, "times": 2, "interval_ms": 150 },
+      "sfx": "F2",
+      "segments": [
+        { "joint": "J3", "to": 8, "t_start": 0, "dur": 300 },
+        { "joint": "J4", "to": -8, "t_start": 0, "dur": 300 },
+        { "joint": "J2", "to": -2, "t_start": 100, "dur": 300 },
+        { "joint": "J1", "to": 10, "t_start": 100, "dur": 500 },
+        { "joint": "J3", "to": 0, "t_start": 600, "dur": 200 },
+        { "joint": "J4", "to": 0, "t_start": 600, "dur": 200 }
+      ],
+      "accept": "盲测识别；双眼交替是该情绪唯一辨识点，故意不平行"
+    },
+    "sad": {
+      "priority": 50, "duration_ms": 1400, "loop": false, "gaze": "down",
+      "led": { "mode": "ramp_down", "bri": 0.10, "over_ms": 1400 },
+      "sfx": "F7",
+      "segments": [
+        { "joint": "J3", "to": -6, "t_start": 0, "dur": 200 },
+        { "joint": "J4", "to": -6, "t_start": 0, "dur": 200 },
+        { "joint": "J2", "to": -14, "t_start": 100, "dur": 900 },
+        { "joint": "J5", "to": 2, "t_start": 100, "dur": 700 },
+        { "joint": "J6", "to": 2, "t_start": 100, "dur": 700 }
+      ],
+      "accept": "盲测识别；1.4s 内不出现反向运动（不许抖）"
+    },
+    "recognize": {
+      "priority": 70, "duration_ms": 1500, "loop": false, "gaze": "user_face",
+      "led": { "mode": "steady", "bri": 1.0 },
+      "sfx": "F3",
+      "segments": [
+        { "joint": "J3", "to": 6, "t_start": 0, "dur": 120 },
+        { "joint": "J4", "to": 6, "t_start": 0, "dur": 120 },
+        { "joint": "J2", "to": 18, "t_start": 100, "dur": 450 },
+        { "joint": "J1", "to": "bearing_clamp(40)", "t_start": 150, "dur": 600 },
+        { "joint": "J5", "to": 45, "t_start": 450, "dur": 430 },
+        { "joint": "J6", "to": 45, "t_start": 450, "dur": 430 },
+        { "joint": "J5", "to": 2, "t_start": 880, "dur": 430 },
+        { "joint": "J6", "to": 2, "t_start": 880, "dur": 430 }
+      ],
+      "accept": "FR-24：抬头+叫名+LED 最亮+挥手 1 次，挥手止于 1310ms ≤1.5s（RFC-03：Δ43 需 430ms）"
+    },
+    "walk": {
+      "priority": 30, "duration_ms": 0, "loop": true, "gaze": "none",
+      "led": { "mode": "steady", "bri": 0.70 },
+      "sfx": null,
+      "segments": [ { "joint": "J2", "to": 3, "t_start": 0, "dur": 400 } ],
+      "micro": { "joint": "J1", "every_ms": [800, 800], "deg": 2, "dur": 400 },
+      "accept": "与履带实际运动同拍；停下后 ≤400ms 回 base"
+    },
+    "edge_warn": {
+      "priority": 90, "duration_ms": 300, "loop": false, "gaze": "down",
+      "led": { "mode": "flash", "bri": 1.0, "times": 3, "interval_ms": 100 },
+      "sfx": "E1",
+      "segments": [
+        { "joint": "J3", "to": -6, "t_start": 0, "dur": 150 },
+        { "joint": "J4", "to": -6, "t_start": 0, "dur": 150 },
+        { "joint": "J2", "to": -12, "t_start": 100, "dur": 200 },
+        { "joint": "J1", "to": 0, "t_start": 100, "dur": 400 }
+      ],
+      "accept": "停车先于低头（安全优先，安全在 MCU）；LED 快闪可被旁观者识别为警觉"
+    },
+    "offline": {
+      "priority": 55, "duration_ms": 1500, "loop": false, "gaze": "none",
+      "led": { "mode": "pulse", "bri": 0.30, "hz": 0.5 },
+      "sfx": "E2",
+      "segments": [
+        { "joint": "J2", "to": -5, "t_start": 0, "dur": 400 },
+        { "joint": "J1", "to": 20, "t_start": 400, "dur": 500 },
+        { "joint": "J1", "to": -20, "t_start": 900, "dur": 500 }
+      ],
+      "accept": "断网后 ≤5s 出现（FR-35）；用户能看出状态变了"
+    }
+  },
+
+  "gestures": {
+    "wave": {
+      "duration_ms": 1600, "layer": "overlay",
+      "segments": [
+        { "joint": "J5", "to": "base+38", "t_start": 0, "dur": 400 },
+        { "joint": "J5", "to": "base", "t_start": 400, "dur": 400 },
+        { "joint": "J5", "to": "base+38", "t_start": 800, "dur": 400 },
+        { "joint": "J5", "to": "base", "t_start": 1200, "dur": 400 }
+      ],
+      "accept": "2 次往复；每腿 400ms（Δ38°，峰值 1.5×38/150 = 380ms ≤ 400，RFC-03）"
+    },
+    "wave3": {
+      "duration_ms": 2400, "layer": "overlay",
+      "segments": [
+        { "joint": "J5", "to": "base+38", "t_start": 0, "dur": 400 },
+        { "joint": "J5", "to": "base", "t_start": 400, "dur": 400 },
+        { "joint": "J5", "to": "base+38", "t_start": 800, "dur": 400 },
+        { "joint": "J5", "to": "base", "t_start": 1200, "dur": 400 },
+        { "joint": "J5", "to": "base+38", "t_start": 1600, "dur": 400 },
+        { "joint": "J5", "to": "base", "t_start": 2000, "dur": 400 }
+      ],
+      "accept": "FR-18：3 次往复 ≤2.5s（本模板 6×400 = 2400ms，Δ38°，RFC-03）"
+    },
+    "nod": {
+      "duration_ms": 400, "layer": "overlay",
+      "segments": [
+        { "joint": "J2", "to": "base+6", "t_start": 0, "dur": 200 },
+        { "joint": "J2", "to": "base", "t_start": 200, "dur": 200 }
+      ],
+      "accept": "句内 accent 复用此模板（幅度降到 ±2.5°）"
+    },
+    "shake": {
+      "duration_ms": 750, "layer": "overlay",
+      "segments": [
+        { "joint": "J1", "to": "base+8", "t_start": 0, "dur": 250 },
+        { "joint": "J1", "to": "base-8", "t_start": 250, "dur": 300 },
+        { "joint": "J1", "to": "base", "t_start": 550, "dur": 200 }
+      ],
+      "accept": "\"不\" / move 被安全闸拒绝时的可见反馈"
+    },
+    "look_away": {
+      "duration_ms": 800, "layer": "overlay",
+      "segments": [
+        { "joint": "J1", "to": "base+25", "t_start": 0, "dur": 400 },
+        { "joint": "J2", "to": "base-4", "t_start": 0, "dur": 700 }
+      ],
+      "accept": "避开视线；不用于 sad（sad 有自己的低头）"
+    },
+    "shrug": {
+      "duration_ms": 600, "layer": "overlay",
+      "segments": [
+        { "joint": "J5", "to": "base+12", "t_start": 0, "dur": 300 },
+        { "joint": "J6", "to": "base+12", "t_start": 0, "dur": 300 },
+        { "joint": "J5", "to": "base+4", "t_start": 300, "dur": 300 },
+        { "joint": "J6", "to": "base+4", "t_start": 300, "dur": 300 },
+        { "joint": "J2", "to": "base+3", "t_start": 0, "dur": 300 }
+      ],
+      "accept": "无奈；不倒计时、不抖动"
+    },
+    "lean_in": {
+      "duration_ms": 800, "layer": "overlay",
+      "segments": [
+        { "joint": "J2", "to": "base+6", "t_start": 0, "dur": 500 },
+        { "joint": "J2", "to": "base+9", "t_start": 500, "dur": 300 }
+      ],
+      "accept": "\"我听着呢\"，用于用户长句；不改变 J1"
+    },
+    "grab_attempt": {
+      "duration_ms": 1800, "layer": "overlay",
+      "segments": [
+        { "joint": "J5", "to": "base+38", "t_start": 0, "dur": 600 },
+        { "joint": "J6", "to": "base+38", "t_start": 0, "dur": 600 },
+        { "joint": "J7", "to": 8, "t_start": 100, "dur": 500 },
+        { "joint": "J8", "to": 8, "t_start": 100, "dur": 500 },
+        { "joint": "J7", "to": 19, "t_start": 1200, "dur": 400 },
+        { "joint": "J8", "to": 19, "t_start": 1200, "dur": 400 }
+      ],
+      "accept": "FR-20：抓空 → 1 次重试 + 可识别\"失落\"反应，全程 ≤3s"
+    },
+    "settle": {
+      "duration_ms": 500, "layer": "overlay",
+      "segments": [
+        { "joint": "J1", "to": "base", "t_start": 0, "dur": 500 },
+        { "joint": "J2", "to": "base", "t_start": 0, "dur": 500 },
+        { "joint": "J5", "to": "base", "t_start": 0, "dur": 500 },
+        { "joint": "J6", "to": "base", "t_start": 0, "dur": 500 },
+        { "joint": "J7", "to": 19, "t_start": 0, "dur": 300 },
+        { "joint": "J8", "to": 19, "t_start": 0, "dur": 300 }
+      ],
+      "accept": "每条回答结束都执行，防动作残留"
+    }
+  },
+
+  "moves": {
+    "none": { "enabled": true },
+    "forward": { "enabled": true, "limit_mm": 200, "min_clearance_mm": 150, "v_max_mps": 0.11, "precond": ["battery_gt_8pct", "not_charging_move", "not_speaking"] },
+    "back": { "enabled": true, "limit_mm": 200, "min_clearance_mm": 100, "v_max_mps": 0.08, "precond": ["battery_gt_8pct", "not_charging_move", "not_speaking"] },
+    "turn_left": { "enabled": true, "limit_deg": 90, "v_max_mps": 0.06, "precond": ["all_ground", "battery_gt_8pct", "not_charging_move", "not_speaking"] },
+    "turn_right": { "enabled": true, "limit_deg": 90, "v_max_mps": 0.06, "precond": ["all_ground", "battery_gt_8pct", "not_charging_move", "not_speaking"] },
+    "spin": { "enabled": true, "limit_deg": 360, "v_max_mps": 0.06, "precond": ["all_ground", "battery_gt_8pct", "not_charging_move", "not_speaking"] },
+    "approach_edge": { "enabled": false, "stop_mm": 60, "note": "默认禁用，仅 demo 脚本显式打开；语义是\"靠近到 60mm 停\"，不是冲过去" }
+  },
+
+  "sfx_registry": {
+    "F1": { "text": "嗯……", "ms": 320, "kind": "filler", "paired_emotion": "think" },
+    "F2": { "text": "嗯？", "ms": 160, "kind": "filler", "paired_emotion": "confused" },
+    "F3": { "text": "哦！", "ms": 180, "kind": "filler", "paired_emotion": "recognize" },
+    "F4": { "text": "呃……", "ms": 260, "kind": "filler", "paired_emotion": "think" },
+    "F5": { "text": "嗯嗯", "ms": 200, "kind": "filler", "paired_emotion": "listen" },
+    "F6": { "text": "啊……", "ms": 200, "kind": "filler", "paired_emotion": "alert" },
+    "F7": { "text": "唔……", "ms": 280, "kind": "filler", "paired_emotion": "shy" },
+    "F8": { "text": "嘿", "ms": 140, "kind": "filler", "paired_emotion": "happy" },
+    "E1": { "text": null, "ms": 150, "kind": "event", "note": "边缘警示短促音（非语气词，允许是合成音）" },
+    "E2": { "text": null, "ms": 400, "kind": "event", "note": "断网降调音（合成音，不用人声，避免与 TTS 混淆）" }
+  }
+}
