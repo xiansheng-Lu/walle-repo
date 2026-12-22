@@ -1,0 +1,48 @@
+GPIO,信号名,方向,功能,外设/资源,电平,上电默认,备注
+0,KEY_BOOT,I,配网/打断按键,GPIO中断+10k上拉,3.3V,高,strapping; 短按打断, 长按3s清Wi-Fi
+1,VBAT_ADC,I,电池电压,ADC1_CH0,0-2.1V,高阻,100k/100k分压+100nF; 12bit 10次平均
+2,5V_ADC,I,5V母线监测,ADC1_CH1,0-1.25V,高阻,100k/33k分压; <4.6V持续10ms触发R4
+3,RESERVED,-,预留,strapping(JTAG),3.3V,高,10k上拉; 上电不可拉低
+4,I2S_MIC_BCLK,O,麦位时钟,I2S0,3.3V,低,16k×32=512kHz
+5,I2S_MIC_WS,O,麦声道选择,I2S0,3.3V,低,INMP441 L/R接GND=左声道
+6,I2S_MIC_DIN,I,麦数据,I2S0,3.3V,高阻,32bit槽取高16bit
+7,MOT_L_IN1,O,左电机正转,MCPWM0A,3.3V,低,20kHz; IN1=IN2=1为短路制动
+8,MOT_L_IN2,O,左电机反转,MCPWM0B,3.3V,低,
+9,MOT_R_IN1,O,右电机正转,MCPWM1A,3.3V,低,
+10,MOT_R_IN2,O,右电机反转,MCPWM1B,3.3V,低,
+11,SERVO_YAW,O,颈部水平舵机,LEDC ch0,3.3V,1.5ms中位,50Hz; 500-2500us; ±70°; 头部布局A/B待结构确认(引脚不变)
+12,SERVO_PITCH,O,颈部俯仰舵机,LEDC ch1,3.3V,1.5ms中位,50Hz; -15°~+25°; A/B待确认; 线长统一150mm
+13,IR_L,I,左防跌,TCRT5000 DO,3.3V,高(上拉),低=悬空; 5ms采样+2帧去抖
+14,IR_R,I,右防跌,TCRT5000 DO,3.3V,高(上拉),低=悬空
+15,I2S_SPK_BCLK,O,功放位时钟,I2S1,3.3V,低,16kHz
+16,I2S_SPK_WS,O,功放声道,I2S1,3.3V,低,
+17,I2S_SPK_DIN,O,功放数据,I2S1,3.3V,低,
+18,AMP_SD,O,功放使能,GPIO,3.3V,低(静音),100k下拉; 高=开; 复位/死机即静音
+19,USB_DM,-,USB D-,USB-Serial-JTAG,3.3V,-,禁止占用; 烧录+日志
+20,USB_DP,-,USB D+,USB-Serial-JTAG,3.3V,-,禁止占用
+21,EYE_PWM,O,眼灯调光,LEDC ch2,3.3V,低,20kHz; AO3400低边; 2×暖白各150Ω
+22,ENC_LA,-,编码器左A(变体),PCNT0,3.3V,高阻,可选; 编码器版启用
+23,ENC_LB,-,编码器左B(变体),PCNT0,3.3V,高阻,可选
+24,ENC_RA,-,编码器右A(变体),PCNT1,3.3V,高阻,可选
+25,ENC_RB,-,编码器右B(变体),PCNT1,3.3V,高阻,可选
+26,FLASH,-,内部Flash,-,-,-,禁用
+27,FLASH,-,内部Flash,-,-,-,禁用
+28,FLASH,-,内部Flash,-,-,-,禁用
+29,FLASH,-,内部Flash,-,-,-,禁用
+30,FLASH,-,内部Flash,-,-,-,禁用
+31,FLASH,-,内部Flash,-,-,-,禁用
+32,FLASH,-,内部Flash,-,-,-,禁用
+33,OCT_PSRAM,-,八线PSRAM,-,-,-,禁用(N16R8必占)
+34,OCT_PSRAM,-,八线PSRAM,-,-,-,禁用
+35,OCT_PSRAM,-,八线PSRAM,-,-,-,禁用
+36,OCT_PSRAM,-,八线PSRAM,-,-,-,禁用
+37,OCT_PSRAM,-,八线PSRAM,-,-,-,禁用
+38,CHRG_STAT,I,充电状态,IP2312 CHRG开漏,3.3V,高(上拉),低=充电中
+39,I2C_SDA,IO,预留I2C数据,I2C0,3.3V,高阻,4.7k上拉; M1后接传感器才用
+40,I2C_SCL,O,预留I2C时钟,I2C0,3.3V,高阻,4.7k上拉
+41,RGB_R,O,状态灯红,LEDC ch3,3.3V,高(灭),共阳接5V; 低=亮; 10k下拉
+42,RGB_G,O,状态灯绿,LEDC ch4,3.3V,高(灭),同R
+45,DISABLED,-,禁用,-,-,-,strapping VDD_SPI; 上电必须高
+46,DISABLED,-,禁用,-,-,-,strapping ROM log
+47,RGB_B,O,状态灯蓝,LEDC ch5,3.3V,高(灭),同R
+48,MOT_OC,I,电机过流,LM393比较器,3.3V,高(上拉),低=过流; 阈值0.15V(1.5A)

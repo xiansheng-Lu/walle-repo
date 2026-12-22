@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="990" viewBox="0 0 1360 990" font-family="Noto Sans CJK SC, Noto Sans SC, Source Han Sans SC, sans-serif">
+  <defs>
+    <marker id="aRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+    <marker id="aOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e67e22"/>
+    </marker>
+    <marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#27ae60"/>
+    </marker>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2c5d8f"/>
+    </marker>
+    <marker id="aGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8c8d"/>
+    </marker>
+    <style>
+      .box{fill:#f4f6f8;stroke:#34495e;stroke-width:1.2;rx:5}
+      .core{fill:#eaf2fb;stroke:#2c5d8f;stroke-width:1.8}
+      .t{font-size:12.5px;font-weight:600;fill:#1b2631}
+      .d{font-size:10px;fill:#5d6d7e}
+      .s{font-size:9.5px;fill:#2c5d8f}
+      .p{font-size:9.5px;fill:#b9770e}
+      .g{font-size:9.5px;fill:#1e8449}
+      .r{font-size:9.5px;fill:#a93226}
+      .n{font-size:10px;fill:#7f8c8d}
+    </style>
+  </defs>
+
+  <rect width="1360" height="990" fill="#ffffff"/>
+  <text x="24" y="40" font-size="21" font-weight="700" fill="#1b2631">桌面瓦力 Lite · 电控接线框图 v1.0</text>
+  <text x="24" y="64" class="d">ESP32-S3-WROOM-1 N16R8 单芯 · 1S 18650 · 2×N20 · 2×MG90S · INMP441 + MAX98357 + Ø28 · 2 路 TCRT · 2026-12-18</text>
+
+  <!-- 图例 -->
+  <g>
+    <line x1="790" y1="34" x2="826" y2="34" stroke="#c0392b" stroke-width="3"/>
+    <text x="832" y="38" class="r">VBAT 3.0–4.2V</text>
+    <line x1="960" y1="34" x2="996" y2="34" stroke="#e67e22" stroke-width="3"/>
+    <text x="1002" y="38" class="p">5V 母线</text>
+    <line x1="1090" y1="34" x2="1126" y2="34" stroke="#27ae60" stroke-width="3"/>
+    <text x="1132" y="38" class="g">3V3</text>
+    <line x1="1190" y1="34" x2="1226" y2="34" stroke="#2c5d8f" stroke-width="2.4"/>
+    <text x="1232" y="38" class="s">信号</text>
+  </g>
+
+  <!-- ============ 左侧电源链 ============ -->
+  <g>
+    <rect x="24" y="150" width="176" height="48" class="box"/>
+    <text x="34" y="171" class="t">Type-C 5V/2A</text>
+    <text x="34" y="188" class="d">充电输入 · CC 5.1k</text>
+
+    <rect x="24" y="220" width="176" height="48" class="box"/>
+    <text x="34" y="241" class="t">IP2312 充电</text>
+    <text x="34" y="258" class="d">1S 开关型 1.8A · NTC</text>
+
+    <rect x="24" y="290" width="176" height="48" class="box"/>
+    <text x="34" y="311" class="t">18650 3.7V</text>
+    <text x="34" y="328" class="d">2600mAh · 5A 保护板</text>
+
+    <rect x="24" y="360" width="176" height="48" class="box"/>
+    <text x="34" y="381" class="t">总开关</text>
+    <text x="34" y="398" class="d">SS-12D10 3A</text>
+
+    <rect x="24" y="430" width="176" height="48" class="box"/>
+    <text x="34" y="451" class="t">5A PPTC</text>
+    <text x="34" y="468" class="d">保持 5A / 跳 10A</text>
+
+    <rect x="24" y="500" width="176" height="48" class="box"/>
+    <text x="34" y="521" class="t">MT3608 升压</text>
+    <text x="34" y="538" class="d">5V/1.5A 持续</text>
+
+    <rect x="24" y="570" width="176" height="48" class="box"/>
+    <text x="34" y="591" class="t">MP1584 降压</text>
+    <text x="34" y="608" class="d">3.3V/0.6A</text>
+
+    <line x1="100" y1="198" x2="100" y2="220" stroke="#c0392b" stroke-width="2.6" marker-end="url(#aRed)"/>
+    <line x1="100" y1="268" x2="100" y2="290" stroke="#c0392b" stroke-width="2.6" marker-end="url(#aRed)"/>
+    <line x1="100" y1="338" x2="100" y2="360" stroke="#c0392b" stroke-width="2.6" marker-end="url(#aRed)"/>
+    <line x1="100" y1="408" x2="100" y2="430" stroke="#c0392b" stroke-width="2.6" marker-end="url(#aRed)"/>
+    <line x1="100" y1="478" x2="100" y2="500" stroke="#c0392b" stroke-width="2.6" marker-end="url(#aRed)"/>
+  </g>
+
+  <!-- 5V 母线 -->
+  <path d="M200,524 L214,524 L214,112 L1300,112" fill="none" stroke="#e67e22" stroke-width="3"/>
+  <!-- 5V → MP1584 -->
+  <path d="M252,112 L252,582 L200,582" fill="none" stroke="#e67e22" stroke-width="2.6" marker-end="url(#aOrange)"/>
+  <!-- 5V → ESP32 -->
+  <path d="M460,112 L460,166" fill="none" stroke="#e67e22" stroke-width="2.6" marker-end="url(#aOrange)"/>
+  <text x="466" y="140" class="p">5V</text>
+  <!-- 3V3 母线 -->
+  <path d="M200,606 L286,606 L286,138 L430,138 L430,166" fill="none" stroke="#27ae60" stroke-width="2.6" marker-end="url(#aGreen)"/>
+  <text x="392" y="160" class="g">3V3</text>
+
+  <text x="222" y="104" class="p">5V 母线：1.5A 持续 / 2.65A 峰值 · 2200µF + 每舵机 100µF · 上限档换 TPS61088</text>
+  <text x="306" y="132" class="g">3V3 0.6A</text>
+
+  <!-- 5V 右侧竖轨 + 分支 -->
+  <path d="M1300,112 L1300,760" fill="none" stroke="#e67e22" stroke-width="3"/>
+  <g stroke="#e67e22" stroke-width="2.4">
+    <line x1="1250" y1="280" x2="1300" y2="280"/>
+    <line x1="1250" y1="351" x2="1300" y2="351"/>
+    <line x1="1250" y1="417" x2="1300" y2="417"/>
+    <line x1="1250" y1="559" x2="1300" y2="559"/>
+    <line x1="1250" y1="625" x2="1300" y2="625"/>
+  </g>
+  <g fill="#e67e22">
+    <circle cx="1300" cy="280" r="3.2"/><circle cx="1300" cy="351" r="3.2"/>
+    <circle cx="1300" cy="417" r="3.2"/><circle cx="1300" cy="559" r="3.2"/>
+    <circle cx="1300" cy="625" r="3.2"/>
+  </g>
+
+  <!-- ============ ESP32 核心 ============ -->
+  <rect x="400" y="166" width="260" height="624" rx="8" class="core"/>
+  <text x="416" y="196" font-size="15" font-weight="700" fill="#1b3c5c">ESP32-S3-WROOM-1</text>
+  <text x="416" y="214" class="d">N16R8 · 双核 240MHz · 8MB 八线 PSRAM · 16MB Flash</text>
+
+  <text x="416" y="248" class="t" font-size="11.5">资源占用</text>
+  <text x="416" y="268" class="d">GPIO 用 26 / 45，空闲 6（3、22–25、39–40）</text>
+  <text x="416" y="286" class="d">LEDC 6/8 · MCPWM 4/6 · I2S 2/2（满）· ADC1 2/10</text>
+  <text x="416" y="304" class="d">PCNT 0/2（编码器变体留 22–25）</text>
+
+  <text x="416" y="336" class="t" font-size="11.5">禁用（不可引出）</text>
+  <text x="416" y="356" class="d">26–32 Flash · 33–37 八线 PSRAM</text>
+  <text x="416" y="374" class="d">19/20 USB · 45/46 strapping</text>
+
+  <text x="416" y="406" class="t" font-size="11.5">供电</text>
+  <text x="416" y="426" class="d">5V IN → MP1584 → 3V3（无板载 LDO）</text>
+  <text x="416" y="444" class="d">待机 0.35W / 交互 0.45W / 峰值 0.9W</text>
+
+  <text x="416" y="476" class="t" font-size="11.5">模拟量</text>
+  <text x="416" y="496" class="d">GPIO1 VBAT_ADC（100k/100k）</text>
+  <text x="416" y="514" class="d">GPIO2 5V_ADC（100k/33k，&lt;4.6V 报警）</text>
+
+  <text x="416" y="546" class="t" font-size="11.5">安全输入</text>
+  <text x="416" y="566" class="d">GPIO13/14 IR 防跌 · GPIO48 过流</text>
+  <text x="416" y="584" class="d">GPIO38 充电状态 · GPIO0 按键</text>
+
+  <text x="416" y="616" class="t" font-size="11.5">音频</text>
+  <text x="416" y="636" class="d">I2S0 麦：GPIO4/5/6</text>
+  <text x="416" y="654" class="d">I2S1 功放：GPIO15/16/17 + SD 18</text>
+
+  <text x="416" y="686" class="t" font-size="11.5">运动</text>
+  <text x="416" y="706" class="d">电机：GPIO7/8（左）9/10（右）20kHz</text>
+  <text x="416" y="724" class="d">舵机：GPIO11 yaw / GPIO12 pitch 50Hz</text>
+
+  <text x="416" y="756" class="t" font-size="11.5">尺寸</text>
+  <text x="416" y="776" class="d">25.4 × 48 × 15 mm（含排针）· 板位需 26.2 × 54</text>
+
+  <!-- 3V3 去麦/IR（短线，绿色） -->
+  <line x1="660" y1="188" x2="780" y2="188" stroke="#27ae60" stroke-width="2.2" marker-end="url(#aGreen)"/>
+  <text x="666" y="182" class="g">3V3</text>
+  <line x1="660" y1="472" x2="780" y2="472" stroke="#27ae60" stroke-width="2.2" marker-end="url(#aGreen)"/>
+  <text x="666" y="466" class="g">3V3</text>
+
+  <!-- ============ 右侧负载 ============ -->
+  <g>
+    <rect x="780" y="172" width="470" height="64" class="box"/>
+    <text x="794" y="194" class="t">INMP441 I2S 数字麦</text>
+    <text x="794" y="213" class="d">3V3 · L/R 接 GND = 左声道 · 16k/16bit · −26dBFS · 麦孔朝前，距喇叭 ≥30mm</text>
+    <text x="794" y="229" class="s">BCLK GPIO4 · WS GPIO5 · SD GPIO6</text>
+
+    <rect x="780" y="248" width="470" height="64" class="box"/>
+    <text x="794" y="270" class="t">MAX98357A + Ø28 4Ω 3W</text>
+    <text x="794" y="289" class="d">5V · 3.2W · GAIN 9dB · 播放满幅把 5V 拉塌，数字音量锁 70%</text>
+    <text x="794" y="305" class="s">BCLK GPIO15 · WS GPIO16 · DIN GPIO17 · SD GPIO18（100k 下拉=静音）</text>
+
+    <rect x="780" y="324" width="470" height="54" class="box"/>
+    <text x="794" y="346" class="t">颈部 yaw 舵机 MG90S</text>
+    <text x="794" y="365" class="d">5V · 50Hz 500–2500µs · ±70° · 0→60° 用 0.8s · 并 100µF</text>
+
+    <rect x="780" y="390" width="470" height="54" class="box"/>
+    <text x="794" y="412" class="t">颈部 pitch 舵机 MG90S</text>
+    <text x="794" y="431" class="d">5V · −15°~+25° · 角速度 ≤90°/s · 与 yaw 串行，间隔 120ms</text>
+
+    <rect x="780" y="456" width="470" height="64" class="box"/>
+    <text x="794" y="478" class="t">TCRT5000 防跌 ×2</text>
+    <text x="794" y="497" class="d">3V3 供电（DO 5V 会灌 GPIO，必须 3.3V）· 离地 4mm · 光斑车前 10~15mm</text>
+    <text x="794" y="513" class="s">DO GPIO13（左）/ GPIO14（右）· 低 = 悬空 · 2 帧去抖 10ms</text>
+
+    <rect x="780" y="532" width="470" height="54" class="box"/>
+    <text x="794" y="554" class="t">眼灯 2× 暖白 5mm</text>
+    <text x="794" y="573" class="d">5V · AO3400 低边 · 20kHz PWM · 各串 150Ω（并联必须各带电阻）</text>
+
+    <rect x="780" y="598" width="470" height="54" class="box"/>
+    <text x="794" y="620" class="t">状态灯 RGB 共阳</text>
+    <text x="794" y="639" class="d">5V · 低电平亮（灌电流 10mA）· 三路 1k · 蓝=配网 绿=成功 红=故障</text>
+
+    <rect x="780" y="664" width="470" height="54" class="box"/>
+    <text x="794" y="686" class="t">按键 ×3</text>
+    <text x="794" y="705" class="d">GPIO0 短按打断 / 长按 3s 配网 · EN 复位 · 机械总开关（见左）</text>
+
+    <rect x="780" y="730" width="470" height="54" class="box"/>
+    <text x="794" y="752" class="t">过流检测 LM393</text>
+    <text x="794" y="771" class="d">0.1Ω/1W 采样 · 阈值 1.5A（0.15V）· 低=过流 · 20ms 内制动，兼作堵转快判据</text>
+  </g>
+
+  <!-- 信号线 -->
+  <g stroke="#2c5d8f" stroke-width="2" fill="none">
+    <line x1="660" y1="204" x2="780" y2="204" marker-end="url(#aBlue)"/>
+    <line x1="660" y1="280" x2="780" y2="280" marker-end="url(#aBlue)"/>
+    <line x1="660" y1="351" x2="780" y2="351" marker-end="url(#aBlue)"/>
+    <line x1="660" y1="417" x2="780" y2="417" marker-end="url(#aBlue)"/>
+    <line x1="660" y1="500" x2="780" y2="500" marker-end="url(#aBlue)"/>
+    <line x1="660" y1="559" x2="780" y2="559" marker-end="url(#aBlue)"/>
+    <line x1="660" y1="625" x2="780" y2="625" marker-end="url(#aBlue)"/>
+    <line x1="660" y1="691" x2="780" y2="691" marker-end="url(#aBlue)"/>
+    <line x1="660" y1="757" x2="780" y2="757" marker-end="url(#aBlue)"/>
+  </g>
+  <g class="s">
+    <text x="666" y="334">GPIO11 PWM</text>
+    <text x="666" y="400">GPIO12 PWM</text>
+    <text x="666" y="492">GPIO13 / 14</text>
+    <text x="666" y="553">GPIO21 PWM</text>
+    <text x="666" y="619">GPIO41/42/47</text>
+    <text x="666" y="685">GPIO0</text>
+    <text x="666" y="751">GPIO48</text>
+  </g>
+
+  <!-- ============ 底部：驱动 + 电机 ============ -->
+  <rect x="400" y="820" width="260" height="70" class="box"/>
+  <text x="414" y="842" class="t">DRV8833 双路 H 桥</text>
+  <text x="414" y="861" class="d">VM = VBAT 3.7V 直供 · 20kHz · IN1=IN2=1 短路制动</text>
+  <text x="414" y="879" class="d">GND 串 0.1Ω/1W → LM393（过流采样）</text>
+
+  <rect x="780" y="820" width="180" height="70" class="box"/>
+  <text x="794" y="842" class="t">N20 左 · 1:80</text>
+  <text x="794" y="861" class="d">6V 额定，3.7V 下</text>
+  <text x="794" y="879" class="d">≈70rpm → 0.08m/s</text>
+
+  <rect x="1000" y="820" width="180" height="70" class="box"/>
+  <text x="1014" y="842" class="t">N20 右 · 1:80</text>
+  <text x="1014" y="861" class="d">与左同批同批号</text>
+  <text x="1014" y="879" class="d">轮径 22mm（履带 26 高）</text>
+
+  <!-- VBAT → 驱动 -->
+  <path d="M100,478 L12,478 L12,948 L420,948 L420,890" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#aRed)"/>
+  <text x="124" y="938" class="r">VBAT 3.0–4.2V · 4.6A 峰值（电机直供，不走 5V）</text>
+
+  <!-- 电机信号 -->
+  <g stroke="#2c5d8f" stroke-width="2" fill="none">
+    <line x1="430" y1="790" x2="430" y2="820" marker-end="url(#aBlue)"/>
+    <line x1="455" y1="790" x2="455" y2="820" marker-end="url(#aBlue)"/>
+    <line x1="480" y1="790" x2="480" y2="820" marker-end="url(#aBlue)"/>
+    <line x1="505" y1="790" x2="505" y2="820" marker-end="url(#aBlue)"/>
+  </g>
+  <text x="424" y="812" class="s" font-size="8.5">7/8</text>
+  <text x="474" y="812" class="s" font-size="8.5">9/10</text>
+
+  <!-- 驱动 → 电机 -->
+  <g stroke="#c0392b" stroke-width="2.4" fill="none">
+    <line x1="660" y1="842" x2="780" y2="842" marker-end="url(#aRed)"/>
+    <line x1="660" y1="868" x2="780" y2="868" marker-end="url(#aRed)"/>
+    <line x1="960" y1="842" x2="1000" y2="842" marker-end="url(#aRed)"/>
+    <line x1="960" y1="868" x2="1000" y2="868" marker-end="url(#aRed)"/>
+  </g>
+  <text x="672" y="836" class="r" font-size="8.5">M+ M−</text>
+
+  <!-- ============ 底部说明 ============ -->
+  <line x1="24" y1="916" x2="1336" y2="916" stroke="#d5dbdb" stroke-width="1"/>
+  <text x="24" y="964" class="n">注：① 喇叭为 BTL 输出，SPK− 不可接地；② IR 必须 3.3V 供电（5V 会灌 GPIO）；③ GND 星型单点汇合于电池负极，图中省略；④ 主回路大电流走 22AWG 飞线，不穿洞洞板铜箔。</text>
+</svg>

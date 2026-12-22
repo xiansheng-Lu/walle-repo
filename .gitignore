@@ -23,3 +23,6 @@ logs/*.jsonl
 *.zip
 .DS_Store
 Thumbs.db
+
+# 例外：Lite 打印包需要随仓库分发
+!lite/print-pack-lite.zip
