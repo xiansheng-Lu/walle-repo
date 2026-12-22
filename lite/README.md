@@ -21,7 +21,7 @@
 | 电控 | **已签字 v1.3**（同意路径 B 平装；天线朝 **+X** 右侧散热窗；前端间隙按 2.0 mm） |
 | 成本 | **285 / 299 两档定案**，均落在 300 元内 |
 | 打印 | 24 件 / 11 种 / 177 min（单机，P1S 0.4 喷嘴） |
-| 固件 | **骨架 v0.1 已完成**，宿主机 **163 项测试全过**；**ESP-IDF 未编译** |
+| 固件 | **v0.2**：ESP-IDF **v5.3 编译通过（0 error / 0 warning）**，宿主机 **186 项测试全过**；**烧录与实机未验证** |
 | 已知偏差 | **俯仰 −15° 会顶死 ≈0.3 mm**：装配后修 P05 法兰前缘 0.3~0.5 mm，或软件限位设 −12°（v1.3 唯一已知偏差） |
 
 ## 下一步
@@ -42,7 +42,7 @@
 | `electronics/bom-order-lite-v1.0.csv` | **可直接下单**的 38 行 BOM |
 | `docs/print-list-lite.md` / `.csv` | 24 件打印清单（材料/克重/时间/姿态） |
 | `print-pack-lite.zip` | **打印包**：24 个 STL + 清单 + `print-notes.md` |
-| `firmware/firmware-lite/README.md` | **固件骨架 v0.1** 入口（分层、IDF 构建烧录、163 项宿主机测试、台面步骤） |
+| `firmware/firmware-lite/README.md` | **固件 v0.2** 入口（分层、IDF 5.3 构建烧录、186 项宿主机测试、`FIRST_BUILD.md` 首编踩坑） |
 | `structure/model/step/` | 11 件 STEP + `walle_lite_assembly.step` |
 | `structure/model/stl/` | 11 个唯一 STL（已按打印姿态摆好） |
 | `structure/renders/` | 等轴测 / 三视图 / 布局图 |

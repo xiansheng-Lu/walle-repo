@@ -1,6 +1,8 @@
 /* Lite 固件 v0.1：10 个 FreeRTOS 任务 + 状态机骨架
  * 任务划分与 firmware-design-lite-v1.0.md §2 一致 */
 #include "app_cloud.h"
+#include "app_codec.h"
+#include "app_wake.h"
 #include "app_config.h"
 #include "app_console.h"
 #include "app_main.h"
@@ -9,6 +11,7 @@
 #include "lc_edge.h"
 #include "lc_power.h"
 #include "lc_proto.h"
+#include "lc_sr.h"
 #include "lc_state.h"
 
 #include "esp_log.h"
@@ -25,6 +28,11 @@ void app_post(lc_event_t ev, int arg)
 {
     app_msg_t m = { .ev = ev, .arg = arg };
     if (s_ctx.evq) xQueueSend(s_ctx.evq, &m, 0);
+}
+
+void app_post_cmd(lc_cmd_id_t id)
+{
+    if (s_ctx.cmdq) xQueueSend(s_ctx.cmdq, &id, 0);
 }
 
 static void on_cloud_ev(lc_event_t ev) { app_post(ev, 0); }
@@ -60,7 +68,10 @@ static void sm_enter_cb(lc_state_t from, lc_state_t to, void *user)
         lc_proto_build_listen(j, sizeof(j), "detect", "auto", "你好小智");
         cloud_send_json(j);
     }
-    if (to == LC_IDLE || to == LC_LOCAL) s_ctx.mn_window = true;
+    if (to == LC_IDLE || to == LC_LOCAL) {
+        s_ctx.mn_window = false;          /* 窗口只在唤醒后开 */
+        app_wake_set_command_mode(false);
+    }
 }
 
 /* ---------------- T7 防跌（最高优先级） ---------------- */
@@ -95,6 +106,12 @@ static void t_state(void *arg)
             lc_sm_event(&s_ctx.sm, m.ev, bsp_ms());
         }
         lc_sm_tick(&s_ctx.sm, bsp_ms());
+
+        /* 3s 窗口到期就关掉 MultiNet，避免常开误识别 */
+        if (s_ctx.mn_window && !lc_sr_window_open(bsp_ms(), s_ctx.mn_window_t0, LC_SR_WIN_MS)) {
+            s_ctx.mn_window = false;
+            app_wake_set_command_mode(false);
+        }
     }
 }
 
@@ -156,8 +173,34 @@ static void t_audio_in(void *arg)
         int n = bsp_mic_read(pcm, APP_FRAME_SAMPLES);
         if (n <= 0) continue;
 
-        /* TODO(M1): 唤醒词（esp-sr WakeNet）+ MultiNet 8 条指令
-         * 目前用串口 SELFTEST 代替自检，唤醒靠云端/按键 */
+        uint32_t now = bsp_ms();
+
+        /* 唤醒词命中 → 进 WAKING，并打开 3s 本地指令窗口 */
+        if (app_wake_feed(pcm, n)) {
+            app_post(LC_EV_WAKE, 0);
+            s_ctx.mn_window = true;
+            s_ctx.mn_window_t0 = now;
+            app_wake_set_command_mode(true);
+            continue;
+        }
+
+        /* 8 条本地指令：串口/按键之外的语音入口 */
+        int idx = app_wake_fetch_cmd();
+        if (idx >= 0) {
+            uint32_t win = s_ctx.mn_window ? LC_SR_WIN_MS : 0;
+            if (lc_sr_window_open(now, s_ctx.mn_window_t0, win) && !lc_sr_locked(&s_ctx.sr, now)) {
+                int id = lc_sr_map(idx);
+                if (id >= 0) {
+                    ESP_LOGI(TAG, "local cmd idx=%d -> %s", idx, lc_cmd_name((lc_cmd_id_t)id));
+                    app_post_cmd((lc_cmd_id_t)id);
+                }
+            } else if (lc_sr_note_misfire(&s_ctx.sr, now)) {
+                ESP_LOGW(TAG, "误唤醒过多，冷却 %u 分钟", LC_SR_LOCKOUT_MS / 60000u);
+                app_wake_set_command_mode(false);
+            }
+        }
+
+        /* 半双工：播放时不上行 */
         if (s_ctx.sm.state == LC_LISTEN && lc_sm_mic_allowed(&s_ctx.sm)) {
             cloud_send_pcm(pcm, n);
         }
@@ -168,8 +211,10 @@ static void t_audio_in(void *arg)
 static void t_audio_out(void *arg)
 {
     (void)arg;
+    static int16_t pcm[APP_FRAME_SAMPLES * 4];
     for (;;) {
-        /* TODO(M1): 从 s_pcm_ring 取 PCM → bsp_spk_write */
+        /* TODO(M1): 从下行环形缓冲取一段 → app_codec_decode → bsp_spk_write */
+        (void)pcm;
         vTaskDelay(pdMS_TO_TICKS(20));
     }
 }
@@ -254,6 +299,11 @@ void app_main(void)
     s_ctx.cmdq = xQueueCreate(8, sizeof(lc_cmd_id_t));
     lc_sm_init(&s_ctx.sm, bsp_ms());
     lc_edge_init(&s_ctx.edge);
+    lc_sr_init(&s_ctx.sr);
+    app_codec_init(APP_MIC_RATE, APP_FRAME_MS);
+    if (app_wake_init(APP_MIC_RATE) != ESP_OK) {
+        ESP_LOGW(TAG, "唤醒词未启用（CONFIG_LITE_ENABLE_SR=0 或模型缺失），靠按键/云端触发");
+    }
     s_ctx.sm.on_action = sm_action_cb;
     s_ctx.sm.on_enter = sm_enter_cb;
     s_ctx.sm.table_ok = true;                 /* M1 改为 IR 自检结果 */

@@ -8,6 +8,7 @@
 #include "lc_power.h"
 #include "lc_proto.h"
 #include "lc_ring.h"
+#include "lc_sr.h"
 #include "lc_state.h"
 
 #include <stdio.h>
@@ -491,6 +492,51 @@ static void t_e2e_local(void)
     CHECK_EQ_INT(sm.state, LC_WAKING);
 }
 
+
+/* ---------- 13. 唤醒窗口 / 词条映射 / 误唤醒 ---------- */
+static void t_sr(void)
+{
+    lc_sr_t sr;
+    uint32_t now;
+
+    g_case = "sr";
+    lc_sr_init(&sr);
+
+    /* 8 条词条 1:1 映射 */
+    CHECK_EQ_INT(lc_sr_map(0), LC_CMD_COME);
+    CHECK_EQ_INT(lc_sr_map(1), LC_CMD_STOP);
+    CHECK_EQ_INT(lc_sr_map(2), LC_CMD_SPIN);
+    CHECK_EQ_INT(lc_sr_map(3), LC_CMD_HEAD_UP);
+    CHECK_EQ_INT(lc_sr_map(4), LC_CMD_HEAD_DOWN);
+    CHECK_EQ_INT(lc_sr_map(5), LC_CMD_LOOK_AT_ME);
+    CHECK_EQ_INT(lc_sr_map(6), LC_CMD_SLEEP);
+    CHECK_EQ_INT(lc_sr_map(7), LC_CMD_WAKE);
+    CHECK_EQ_INT(lc_sr_map(8), -1);
+    CHECK_EQ_INT(lc_sr_map(-1), -1);
+
+    /* 窗口：唤醒后 3s 内有效，之后失效 */
+    CHECK(lc_sr_window_open(1000, 1000, LC_SR_WIN_MS));
+    CHECK(lc_sr_window_open(3999, 1000, LC_SR_WIN_MS));
+    CHECK(!lc_sr_window_open(4001, 1000, LC_SR_WIN_MS));
+    CHECK(lc_sr_window_open(3999, 3999, LC_SR_WIN_MS));      /* 刚唤醒 */
+    CHECK(!lc_sr_locked(&sr, 0));
+
+    /* 误唤醒：第 1 次不锁；第 2 次达到阈值 → 冷却 5min */
+    now = 10000;
+    CHECK(!lc_sr_note_misfire(&sr, now));
+    CHECK(!lc_sr_locked(&sr, now));
+    now += 60000;
+    CHECK(lc_sr_note_misfire(&sr, now));
+    CHECK(lc_sr_locked(&sr, now));
+    CHECK(lc_sr_locked(&sr, now + LC_SR_LOCKOUT_MS - 1));
+    CHECK(!lc_sr_locked(&sr, now + LC_SR_LOCKOUT_MS + 1));
+
+    /* 超过 30 分钟的旧记录会被清掉，不会累积锁死 */
+    lc_sr_init(&sr);
+    CHECK(!lc_sr_note_misfire(&sr, 0));
+    CHECK(!lc_sr_note_misfire(&sr, LC_SR_MISFIRE_MS + 1000));   /* 旧记录已过期 */
+}
+
 int main(void)
 {
     printf("lite_core host tests (lv v0.1)\n");
@@ -508,6 +554,7 @@ int main(void)
     t_cmd();
     t_e2e_round();
     t_e2e_local();
+    t_sr();
 
     printf("----------------------------------------\n");
     printf("PASS %d / FAIL %d\n", g_pass, g_fail);

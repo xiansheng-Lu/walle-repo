@@ -1,4 +1,5 @@
 # host test 结果（宿主机，无板卡）
+# 版本: v0.2（新增 lc_sr 用例）
 # 日期: 2026-12-23
 # 编译器: zig cc 0.16 (clang/LLVM)，-std=c99 -O2 -Wall -Wextra -Wshadow
 # 命令: cd host_test && CC="zig cc" ./run.sh
@@ -6,7 +7,7 @@
 lite_core host tests (lv v0.1)
 ----------------------------------------
 ----------------------------------------
-PASS 163 / FAIL 0
+PASS 186 / FAIL 0
 
 # 协议自检（纯 Python，无 socket）
 # 命令: python3 tools/fake_cloud.py --selftest
@@ -19,6 +20,13 @@ PASS hello -> fake-0001
 PASS script: [('stt', ''), ('llm', ''), ('tts', 'start'), ('tts', 'stop')] audio frames: 3
 ALL OK
 
+# IDF 编译（ESP-IDF v5.3 / esp32s3，-Og，构建目录 /home/trae/lite-build）
+# 命令: idf.py -B /home/trae/lite-build build
+Project build complete. 0 error / 0 warning
+firmware-lite.bin = 616800 B
+Flash Code 393910 B / Flash Data 137736 B / DIRAM 79083 B (23.14%) / IRAM 16383 of 16384
+
 # 未执行的检查
-- idf.py build            : 本机无 ESP-IDF，未执行
-- 实机 I2S/舵机/防跌      : 无硬件，未执行
+- 烧录 + 实机 I2S/舵机/防跌 : 无硬件，未执行
+- CONFIG_LITE_ENABLE_SR=1   : 未编译（需 esp-sr 组件 + 模型分区）
+- CONFIG_LITE_ENABLE_OPUS=1 : 未编译（需 libopus）

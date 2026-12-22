@@ -1,0 +1,22 @@
+menu "Lite firmware"
+
+    config LITE_ENABLE_SR
+        bool "启用 esp-sr 唤醒词 + MultiNet（需组件 espressif/esp-sr）"
+        default n
+        help
+            打开后 app_wake.c 编译 esp-sr 版本（AFE + WakeNet + MultiNet）。
+            未打开时使用空实现：app_wake_feed() 恒返回 false，唤醒靠按键/云端。
+
+    config LITE_SR_WN_MODEL
+        string "WakeNet 模型名（如 wn9_hilexin）"
+        depends on LITE_ENABLE_SR
+        default "wn9_hilexin"
+
+    config LITE_ENABLE_OPUS
+        bool "启用 Opus 编解码（需 libopus 头文件）"
+        default n
+        help
+            打开后 app_codec.c 编译 Opus 版本，上行 16k 单声道 60ms 帧编码、下行解码。
+            未打开时音频按 PCM 直通（服务端需配置 format=pcm）。
+
+endmenu

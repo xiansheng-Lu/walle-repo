@@ -1,5 +1,6 @@
 #include "app_cloud.h"
 #include "app_config.h"
+#include "app_codec.h"
 #include "lc_frame.h"
 #include "lc_proto.h"
 
@@ -92,17 +93,18 @@ esp_err_t cloud_send_json(const char *json)
 esp_err_t cloud_send_pcm(const int16_t *pcm, int samples)
 {
     uint8_t buf[LC_FRAME_HDR_LEN + APP_FRAME_SAMPLES * 2];
-    lc_frame_hdr_t h = {
-        .version = LC_FRAME_VERSION, .type = LC_FRAME_AUDIO,
-        .payload_len = (uint32_t)(samples * 2),
-    };
-    if (!s_cli || !s_connected) return ESP_ERR_INVALID_STATE;
-    if (samples * 2 + LC_FRAME_HDR_LEN > (int)sizeof(buf)) return ESP_ERR_INVALID_SIZE;
+    lc_frame_hdr_t h = { .version = LC_FRAME_VERSION, .type = LC_FRAME_AUDIO };
 
+    if (!s_cli || !s_connected) return ESP_ERR_INVALID_STATE;
+
+    int n = app_codec_encode(pcm, samples, buf + LC_FRAME_HDR_LEN,
+                             (int)sizeof(buf) - LC_FRAME_HDR_LEN);
+    if (n < 0) return ESP_FAIL;
+
+    h.payload_len = (uint32_t)n;
     lc_frame_encode(buf, &h);
-    memcpy(buf + LC_FRAME_HDR_LEN, pcm, (size_t)samples * 2);
     return esp_websocket_client_send_bin(s_cli, (const char *)buf,
-                                         LC_FRAME_HDR_LEN + samples * 2, pdMS_TO_TICKS(500));
+                                         LC_FRAME_HDR_LEN + n, pdMS_TO_TICKS(500));
 }
 
 void cloud_abort(void)

@@ -11,7 +11,6 @@
 #include <stdio.h>
 #include <string.h>
 
-static const char *TAG = "con";
 
 static void do_cmd(app_ctx_t *ctx, const lc_con_t *c)
 {

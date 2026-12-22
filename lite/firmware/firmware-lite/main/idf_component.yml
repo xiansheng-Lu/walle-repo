@@ -1,0 +1,8 @@
+dependencies:
+  idf: ">=5.1"
+  # WebSocket 客户端在 IDF 5.x 已移出主仓库，必须走组件仓库
+  espressif/esp_websocket_client: "^1.3.0"
+
+  # ---- 以下两项默认不启用，按需取消注释（见 FIRST_BUILD.md §4） ----
+  # espressif/esp-sr: "^2.1.0"          # 唤醒词 + MultiNet
+  # espressif/esp_audio_codec: "^2.3.0" # Opus 编解码

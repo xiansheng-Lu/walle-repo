@@ -98,19 +98,19 @@ static void input_init(void)
 {
     gpio_config_t io = {
         .pin_bit_mask = (1ULL << PIN_IR_L) | (1ULL << PIN_IR_R) | (1ULL << PIN_MOT_OC),
-        .mode = GPIO_MODE_INPUT, .pullup_en = GPIO_PULLUP_ENABLE,
+        .mode = GPIO_MODE_INPUT, .pull_up_en = GPIO_PULLUP_ENABLE,
     };
     ESP_ERROR_CHECK(gpio_config(&io));
 
     gpio_config_t chrg = {
         .pin_bit_mask = (1ULL << PIN_CHRG_STAT),
-        .mode = GPIO_MODE_INPUT, .pullup_en = GPIO_PULLUP_ENABLE,
+        .mode = GPIO_MODE_INPUT, .pull_up_en = GPIO_PULLUP_ENABLE,
     };
     ESP_ERROR_CHECK(gpio_config(&chrg));
 
     gpio_config_t amp = {
         .pin_bit_mask = (1ULL << PIN_AMP_SD),
-        .mode = GPIO_MODE_OUTPUT, .pullup_en = GPIO_PULLUP_DISABLE,
+        .mode = GPIO_MODE_OUTPUT, .pull_up_en = GPIO_PULLUP_DISABLE,
     };
     ESP_ERROR_CHECK(gpio_config(&amp));
     gpio_set_level(PIN_AMP_SD, 0);      /* 上电静音 */

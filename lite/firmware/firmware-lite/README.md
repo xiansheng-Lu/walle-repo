@@ -1,6 +1,6 @@
-# firmware-lite v0.1
+# firmware-lite v0.2
 
-WALL·E Lite 电控固件骨架。**目标是在没有真机的情况下可编译、可跑通一轮语音状态机**，硬件相关部分留了明确的接口与 TODO。
+WALL·E Lite 电控固件。**v0.2 起 IDF 侧可真实编译通过**（ESP-IDF v5.3 / esp32s3，616KB，0 warning），并在宿主机上跑通一轮语音状态机。首次上手看 [FIRST_BUILD.md](FIRST_BUILD.md)。
 
 - 主控：ESP32-S3-WROOM-1 **N16R8**（16MB Flash / 8MB 八线 PSRAM）
 - 音频：INMP441（I2S0 收音）+ MAX98357（I2S1 放音，Ø28 喇叭）
@@ -12,10 +12,13 @@ WALL·E Lite 电控固件骨架。**目标是在没有真机的情况下可编�
 ```
 firmware-lite/
 ├── components/lite_core/      纯 C99，无 IDF 依赖（可宿主机编译）
-│   ├── include/  lc_state lc_edge lc_proto lc_frame lc_cmd lc_power lc_ring lc_console lc_config
+│   ├── include/  lc_state lc_edge lc_proto lc_frame lc_cmd lc_power lc_ring lc_console lc_sr lc_config
 │   └── src/
 ├── components/bsp/            ESP32-S3 硬件抽象（GPIO/PWM/I2S/ADC）
 ├── main/                      app_main + 10 个任务 + 云链路 + 串口
+│   ├── app_wake.c             唤醒词 + MultiNet（CONFIG_LITE_ENABLE_SR，默认空实现）
+│   ├── app_codec.c            Opus / PCM 直通（CONFIG_LITE_ENABLE_OPUS，默认 PCM）
+│   └── Kconfig.projbuild      两个编译开关
 ├── host_test/                 宿主机单元测试 + 假云（内存链路）
 ├── tools/fake_cloud.py        标准库 WebSocket 假服务端（真机联调用）
 ├── partitions.csv             N16R8 分区（双 OTA + 8MB 模型分区）
@@ -28,10 +31,12 @@ firmware-lite/
 
 ```bash
 . $IDF_PATH/export.sh
-idf.py set-target esp32s3
-idf.py build
-idf.py -p /dev/ttyACM0 flash monitor      # 板载 USB-Serial-JTAG
+idf.py -B /home/trae/lite-build set-target esp32s3
+idf.py -B /home/trae/lite-build build
+idf.py -B /home/trae/lite-build -p /dev/ttyACM0 flash monitor   # 板载 USB-Serial-JTAG
 ```
+
+实测：v5.3 下 `Project build complete`，0 error / 0 warning，镜像 616,800 B，DIRAM 23.1%。踩坑与 menuconfig 必选项见 [FIRST_BUILD.md](FIRST_BUILD.md)。
 
 - 分区表已指向 `partitions.csv`；`sdkconfig.defaults` 已开八线 PSRAM。
 - 换芯片/换 flash 只改 `sdkconfig.defaults`，不动代码。
@@ -109,16 +114,17 @@ HELP
 
 ## 8. 未验证项（已知）
 
-1. **IDF 侧未编译**：本机无 ESP-IDF（无 gcc/IDF），`main/`、`components/bsp/` 只做了 API 级编写，首次 `idf.py build` 可能需修 1~3 处驱动宏（MCPWM/LEDC/I2S 版本差异）。
-2. **唤醒词未接**：`esp-sr` WakeNet + MultiNet 8 条词条未集成，当前靠串口/按键/云端触发。
-3. **Opus 未接**：音频按 PCM 直通，未接 `esp_opus_dec/enc`；接 Opus 后需改 `app_cloud.c` 的二进制分支。
+1. ~~IDF 侧未编译~~ → **v0.2 已编译通过**（见上）。仍未验证的是**烧录与实机运行**。
+2. **唤醒词未启用**：`app_wake.c` 的 esp-sr 分支已写好但在 `CONFIG_LITE_ENABLE_SR=0` 下不参与编译，**该分支本身未经编译验证**（依赖 esp-sr 版本字段）。默认走空实现。
+3. **Opus 未启用**：默认 PCM 直通；Opus 分支同样只在 `CONFIG_LITE_ENABLE_OPUS=1` 时编译，未经验证。
 4. **防跌未实测**：时序按 5ms 采样 + 2 帧去抖验证（host test），实机需测真实反射距离与 40mm/s 后退量。
 5. **PSRAM/天线**：RSSI 与音频缓冲放在 PSRAM 的表现待 M1 实测（立装改平装后天线朝 +X）。
-6. `sdkconfig.defaults` 的 `FREERTOS_HZ=1000` 写成了裸行，首次 configure 若被忽略，改 `CONFIG_FREERTOS_HZ=1000`。
+6. ~~sdkconfig.defaults 的 FREERTOS_HZ 裸行~~ → 已修正为 `CONFIG_FREERTOS_HZ=1000`。
 
 ## 9. 下一步
 
-1. M1：接 `esp-sr` 唤醒词 + 8 条 MultiNet 指令（`t_audio_in` 里两个 TODO）。
-2. 接 Opus 编解码，验证与 `xiaozhi-esp32-server` 互通。
+1. M1：板卡到手后先 `erase-flash` + 烧录，跑 FIRST_BUILD.md §6 的台面 8 步。
+2. 打开 `CONFIG_LITE_ENABLE_SR` 编译一次，按所用 esp-sr 版本核对 `esp_wn_iface` / `esp_mn_iface` 字段。
+3. 打开 `CONFIG_LITE_ENABLE_OPUS`，与 `xiaozhi-esp32-server` 验证 Opus 互通。
 3. 舵机平滑（`t_servo` 用 20ms 步进插值替代直接赋值）。
 4. 台面跑第 4/7/8 步，补实测数据到 `host_test/results.txt` 之后的实机记录。
