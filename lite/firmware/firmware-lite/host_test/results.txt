@@ -1,0 +1,24 @@
+# host test 结果（宿主机，无板卡）
+# 日期: 2026-12-23
+# 编译器: zig cc 0.16 (clang/LLVM)，-std=c99 -O2 -Wall -Wextra -Wshadow
+# 命令: cd host_test && CC="zig cc" ./run.sh
+
+lite_core host tests (lv v0.1)
+----------------------------------------
+----------------------------------------
+PASS 163 / FAIL 0
+
+# 协议自检（纯 Python，无 socket）
+# 命令: python3 tools/fake_cloud.py --selftest
+selftest: PASS 7 / FAIL 0
+
+# 真 WebSocket 端到端（本地 socketpair/loopback，模拟设备客户端）
+# 命令: python3 tools/fake_cloud.py --port 8123 & ; python3 ws_client.py
+PASS handshake
+PASS hello -> fake-0001
+PASS script: [('stt', ''), ('llm', ''), ('tts', 'start'), ('tts', 'stop')] audio frames: 3
+ALL OK
+
+# 未执行的检查
+- idf.py build            : 本机无 ESP-IDF，未执行
+- 实机 I2S/舵机/防跌      : 无硬件，未执行
