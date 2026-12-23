@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>瓦力 Lite · 采购清单（285 档）</title>
+<style>
+:root{--y:#f5b301;--ink:#1d1d1f;--sub:#6b6b70;--line:#e6e6e9;--bg:#f7f7f8;--ok:#1a7f37}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 14px 8px}
+h1{font-size:17px;margin:0 0 2px}
+.tot{color:var(--sub);font-size:12.5px;margin:2px 0 6px}
+.tot b{color:var(--ink)}
+.bar{height:7px;background:#ececef;border-radius:99px;overflow:hidden;margin:4px 0 8px}
+.bar>i{display:block;height:100%;width:0;background:var(--y);transition:width .18s}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:13px;padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+button.primary{background:var(--y);border-color:var(--y);font-weight:600}
+button:active{transform:scale(.98)}
+main{padding:12px 12px 40px;max-width:860px;margin:0 auto}
+section{margin:14px 0 18px}
+h2{font-size:14.5px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+h2 em{font-style:normal;font-size:11.5px;color:var(--sub);font-weight:400}
+.gsum{margin-left:auto;font-size:12.5px;color:var(--sub);font-weight:400}
+.grid{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.card.done{border-color:#bfe3c8;background:#fbfffc}
+.head{display:flex;align-items:center;gap:9px;cursor:pointer}
+.head input{width:20px;height:20px;accent-color:#1a7f37;flex:0 0 auto}
+.nm{font-weight:600;font-size:15px}
+.price{margin-left:auto;font-weight:700;color:#8a5a00}
+.spec{margin:7px 0 6px;color:#3a3a3d;font-size:13.5px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--sub)}
+.sub{color:var(--ink)}
+.u299{color:#a15c00;background:#fff5df;border-radius:6px;padding:1px 6px}
+.tag{background:#f1f2f4;border-radius:6px;padding:1px 6px}
+.links{display:flex;gap:8px;margin:9px 0 6px}
+.links a{flex:1;text-align:center;text-decoration:none;font-size:13px;padding:8px 6px;border-radius:9px;border:1px solid var(--line);color:#0b57d0}
+.links a:first-child{border-color:#ffd48a;background:#fffaf0;color:#8a5a00;font-weight:600}
+.alt,.chk{font-size:12.5px;color:var(--sub);margin:4px 0 0}
+.alt b,.chk b{color:#3a3a3d;font-weight:600}
+footer{color:var(--sub);font-size:12px;padding:0 14px 34px;max-width:860px;margin:0 auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1d1d1f;color:#fff;padding:9px 14px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}header{background:rgba(20,20,22,.96);border-color:#2a2a2e}.card{background:#17171a;border-color:#2a2a2e}.card.done{background:#14251a;border-color:#2c5a39}.spec{color:#cfcfd4}.links a{color:#9ec1ff;border-color:#2a2a2e}.links a:first-child{background:#2a2110;border-color:#5a4310;color:#ffcf7a}.tot,.meta,.alt,.chk,footer{color:#9a9aa1}.tot b{color:#eee}.bar{background:#2a2a2e}button{background:#1d1d20;color:#eee;border-color:#333}}
+</style>
+</head>
+<body>
+<header>
+<h1>瓦力 Lite · 采购清单</h1>
+<p class="tot">285 档合计 <b>¥285</b>（物料 267.5 + 余量 17.5）｜已勾 <b id="cnt">0</b>/<span id="tcnt">0</span> 项 · <b id="amt">¥0</b>/¥267.5<br>工具 ¥73 不计入；备件 48.5 见清单 §6</p>
+<div class="bar"><i id="bar"></i></div>
+<div class="acts"><button class="primary" id="copy">复制全部关键词</button><button id="all">全选物料</button><button id="none">清空</button></div>
+</header>
+<main>
+<section><h2>A 主控与电源<span class="gsum">¥124.5</span></h2><div class="grid"><article class="card" data-id="E10" data-sub="24" data-opt="0" data-kw="18650 锂电池 2600mAh 带保护板 5A">
+<label class="head"><input type="checkbox" aria-label="勾选 18650 电池"><span class="nm">18650 电池</span><span class="price">¥24</span></label>
+<p class="spec">18650 2600mAh 3.7V，带 5A 保护板+镍片，UN38.3+MSDS，含保护板总长 ≤68mm</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>1 只</span><span class="sub">小计 ¥24</span><span class="u299">299档 ¥27</span><span class="tag">首批·长交期</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=18650%20%E9%94%82%E7%94%B5%E6%B1%A0%202600mAh%20%E5%B8%A6%E4%BF%9D%E6%8A%A4%E6%9D%BF%205A" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=18650%20%E9%94%82%E7%94%B5%E6%B1%A0%202600mAh%20%E5%B8%A6%E4%BF%9D%E6%8A%A4%E6%9D%BF%205A" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>E10U 3200mAh（299 档）；拒绝 3A 保护板/裸芯</p>
+<p class="chk"><b>验收：</b>量总长≤68、直径≤18.6；查 UN38.3 编号；0.2C 压降</p>
+</article><article class="card" data-id="E01" data-sub="42" data-opt="0" data-kw="ESP32-S3-WROOM-1 N16R8 模组 乐鑫">
+<label class="head"><input type="checkbox" aria-label="勾选 主控模组"><span class="nm">主控模组</span><span class="price">¥42</span></label>
+<p class="spec">ESP32-S3-WROOM-1-N16R8（16MB/8MB octal PSRAM，25.5×18×3.5）</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>1 只</span><span class="sub">小计 ¥42</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=ESP32-S3-WROOM-1%20N16R8%20%E6%A8%A1%E7%BB%84%20%E4%B9%90%E9%91%AB" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=ESP32-S3-WROOM-1%20N16R8%20%E6%A8%A1%E7%BB%84%20%E4%B9%90%E9%91%AB" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>不可换 MINI-1；缺货用 WROOM-1U（需开孔）</p>
+<p class="chk"><b>验收：</b>flash_id=16MB；PSRAM=8MB octal</p>
+</article><article class="card" data-id="E02" data-sub="5" data-opt="0" data-kw="ESP32-S3 模组 转接板 2.54 直插">
+<label class="head"><input type="checkbox" aria-label="勾选 模组转接板"><span class="nm">模组转接板</span><span class="price">¥5</span></label>
+<p class="spec">WROOM 邮票孔转 2.54 直插，25.4×48mm，2×19</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>1 片</span><span class="sub">小计 ¥5</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=ESP32-S3%20%E6%A8%A1%E7%BB%84%20%E8%BD%AC%E6%8E%A5%E6%9D%BF%202.54%20%E7%9B%B4%E6%8F%92" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=ESP32-S3%20%E6%A8%A1%E7%BB%84%20%E8%BD%AC%E6%8E%A5%E6%9D%BF%202.54%20%E7%9B%B4%E6%8F%92" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>5×7 洞洞板+1.27 排母自焊（省 5 元）</p>
+<p class="chk"><b>验收：</b>孔距 2.54、19 针对齐</p>
+</article><article class="card" data-id="E03" data-sub="3" data-opt="0" data-kw="MP1584 3.3V 降压模块">
+<label class="head"><input type="checkbox" aria-label="勾选 3V3 降压"><span class="nm">3V3 降压</span><span class="price">¥3</span></label>
+<p class="spec">MP1584EN 3.3V 固定 3A，22×17mm</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>1 只</span><span class="sub">小计 ¥3</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=MP1584%203.3V%20%E9%99%8D%E5%8E%8B%E6%A8%A1%E5%9D%97" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=MP1584%203.3V%20%E9%99%8D%E5%8E%8B%E6%A8%A1%E5%9D%97" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>AMS1117（发热大，紧邻麦会热漂）</p>
+<p class="chk"><b>验收：</b>空载 3.30±0.05V</p>
+</article><article class="card" data-id="E11" data-sub="8" data-opt="0" data-kw="IP2312 1.8A 充电模块 Type-C">
+<label class="head"><input type="checkbox" aria-label="勾选 充电模块"><span class="nm">充电模块</span><span class="price">¥8</span></label>
+<p class="spec">IP2312 1S 开关型 1.8A，Type-C，带 NTC 与 CHRG/STDBY</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>1 只</span><span class="sub">小计 ¥8</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=IP2312%201.8A%20%E5%85%85%E7%94%B5%E6%A8%A1%E5%9D%97%20Type-C" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=IP2312%201.8A%20%E5%85%85%E7%94%B5%E6%A8%A1%E5%9D%97%20Type-C" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>TP4056（-5 元，1A 发热 1.3W）</p>
+<p class="chk"><b>验收：</b>Type-C 口、NTC 焊盘齐全</p>
+</article><article class="card" data-id="E12" data-sub="4" data-opt="0" data-kw="MT3608 升压模块 2A">
+<label class="head"><input type="checkbox" aria-label="勾选 升压模块"><span class="nm">升压模块</span><span class="price">¥4</span></label>
+<p class="spec">MT3608 5V/2A（持续实测 1.5A）</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>1 只</span><span class="sub">小计 ¥4</span><span class="u299">299档 ¥14</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=MT3608%20%E5%8D%87%E5%8E%8B%E6%A8%A1%E5%9D%97%202A" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=MT3608%20%E5%8D%87%E5%8E%8B%E6%A8%A1%E5%9D%97%202A" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>E12U TPS61088（299 档）；须配 2200µF</p>
+<p class="chk"><b>验收：</b>空载 5.0~5.2V；带载 1.5A 不跌</p>
+</article><article class="card" data-id="E13" data-sub="2" data-opt="0" data-kw="18650 电池 焊片 镍片 0.2">
+<label class="head"><input type="checkbox" aria-label="勾选 电池固定"><span class="nm">电池固定</span><span class="price">¥2</span></label>
+<p class="spec">18650 打印卡槽 + 0.2mm 镍片 + M2 螺丝</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>1 套</span><span class="sub">小计 ¥2</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=18650%20%E7%94%B5%E6%B1%A0%20%E7%84%8A%E7%89%87%20%E9%95%8D%E7%89%87%200.2" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=18650%20%E7%94%B5%E6%B1%A0%20%E7%84%8A%E7%89%87%20%E9%95%8D%E7%89%87%200.2" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>成品弹簧座（高 21.5，装不进 22mm 舱）</p>
+<p class="chk"><b>验收：</b>镍片宽度够 8mm 点焊</p>
+</article><article class="card" data-id="E14" data-sub="3" data-opt="0" data-kw="SS-12D10 拨动开关 3A">
+<label class="head"><input type="checkbox" aria-label="勾选 总开关"><span class="nm">总开关</span><span class="price">¥3</span></label>
+<p class="spec">SS-12D10 拨动 3A/250V，12×7mm</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>1 只</span><span class="sub">小计 ¥3</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=SS-12D10%20%E6%8B%A8%E5%8A%A8%E5%BC%80%E5%85%B3%203A" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=SS-12D10%20%E6%8B%A8%E5%8A%A8%E5%BC%80%E5%85%B3%203A" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>SS-12D00（0.5A，禁用于主回路）</p>
+<p class="chk"><b>验收：</b>触点标 3A；拨动干脆</p>
+</article><article class="card" data-id="E15" data-sub="2" data-opt="0" data-kw="自恢复保险丝 5A 直插 PPTC">
+<label class="head"><input type="checkbox" aria-label="勾选 保险"><span class="nm">保险</span><span class="price">¥1</span></label>
+<p class="spec">5A PPTC 自恢复，直插，保持 5A/跳闸 10A</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>2 只</span><span class="sub">小计 ¥2</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=%E8%87%AA%E6%81%A2%E5%A4%8D%E4%BF%9D%E9%99%A9%E4%B8%9D%205A%20%E7%9B%B4%E6%8F%92%20PPTC" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%E8%87%AA%E6%81%A2%E5%A4%8D%E4%BF%9D%E9%99%A9%E4%B8%9D%205A%20%E7%9B%B4%E6%8F%92%20PPTC" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>2A 玻璃管必误断</p>
+<p class="chk"><b>验收：</b>印字 5A；冷态导通</p>
+</article><article class="card" data-id="E16" data-sub="5" data-opt="0" data-kw="2200uf 10v 电解电容 低ESR">
+<label class="head"><input type="checkbox" aria-label="勾选 储能电容"><span class="nm">储能电容</span><span class="price">¥5</span></label>
+<p class="spec">2200µF/10V 低 ESR ×1 + 100µF/16V ×2 + 0.1µF ×10</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>1 套</span><span class="sub">小计 ¥5</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=2200uf%2010v%20%E7%94%B5%E8%A7%A3%E7%94%B5%E5%AE%B9%20%E4%BD%8EESR" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=2200uf%2010v%20%E7%94%B5%E8%A7%A3%E7%94%B5%E5%AE%B9%20%E4%BD%8EESR" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>1000µF 只顶 115µs，不够</p>
+<p class="chk"><b>验收：</b>容量/耐压对；无鼓包</p>
+</article><article class="card" data-id="E17" data-sub="3" data-opt="0" data-kw="LM393 比较器模块 电流检测">
+<label class="head"><input type="checkbox" aria-label="勾选 过流检测"><span class="nm">过流检测</span><span class="price">¥3</span></label>
+<p class="spec">0.1Ω/1W 采样电阻 + LM393 比较器（阈值电位器 1.0~2.0A）</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>1 套</span><span class="sub">小计 ¥3</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=LM393%20%E6%AF%94%E8%BE%83%E5%99%A8%E6%A8%A1%E5%9D%97%20%E7%94%B5%E6%B5%81%E6%A3%80%E6%B5%8B" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=LM393%20%E6%AF%94%E8%BE%83%E5%99%A8%E6%A8%A1%E5%9D%97%20%E7%94%B5%E6%B5%81%E6%A3%80%E6%B5%8B" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>纯软件超时（&gt;1.5s，达不到 0.3s）</p>
+<p class="chk"><b>验收：</b>电位器可调；输出翻转</p>
+</article><article class="card" data-id="E22" data-sub="2" data-opt="0" data-kw="洞洞板 5x7 双面 镀锡">
+<label class="head"><input type="checkbox" aria-label="勾选 洞洞板"><span class="nm">洞洞板</span><span class="price">¥2</span></label>
+<p class="spec">5×7cm 双面镀锡，2.54 孔距（**需按内宽 48mm 裁到 ≤46mm 宽**）</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>1 片</span><span class="sub">小计 ¥2</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=%E6%B4%9E%E6%B4%9E%E6%9D%BF%205x7%20%E5%8F%8C%E9%9D%A2%20%E9%95%80%E9%94%A1" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%E6%B4%9E%E6%B4%9E%E6%9D%BF%205x7%20%E5%8F%8C%E9%9D%A2%20%E9%95%80%E9%94%A1" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>4×6cm（更省事，同价）</p>
+<p class="chk"><b>验收：</b>宽 ≤46mm 才装得进车身</p>
+</article><article class="card" data-id="E23" data-sub="3" data-opt="0" data-kw="2.54 排针 排母 套装">
+<label class="head"><input type="checkbox" aria-label="勾选 连接件"><span class="nm">连接件</span><span class="price">¥3</span></label>
+<p class="spec">2.54 单排针/排母套装 + 2P/3P 杜邦壳</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>1 套</span><span class="sub">小计 ¥3</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=2.54%20%E6%8E%92%E9%92%88%20%E6%8E%92%E6%AF%8D%20%E5%A5%97%E8%A3%85" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=2.54%20%E6%8E%92%E9%92%88%20%E6%8E%92%E6%AF%8D%20%E5%A5%97%E8%A3%85" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>—</p>
+<p class="chk"><b>验收：</b>针脚无氧化、排母弹片紧</p>
+</article><article class="card" data-id="E24" data-sub="8" data-opt="0" data-kw="22AWG 硅胶线 红黑 耐高温">
+<label class="head"><input type="checkbox" aria-label="勾选 导线"><span class="nm">导线</span><span class="price">¥8</span></label>
+<p class="spec">22AWG 硅胶线（红/黑）+ 26AWG 多色，各 2m</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>1 套</span><span class="sub">小计 ¥8</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=22AWG%20%E7%A1%85%E8%83%B6%E7%BA%BF%20%E7%BA%A2%E9%BB%91%20%E8%80%90%E9%AB%98%E6%B8%A9" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=22AWG%20%E7%A1%85%E8%83%B6%E7%BA%BF%20%E7%BA%A2%E9%BB%91%20%E8%80%90%E9%AB%98%E6%B8%A9" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>—</p>
+<p class="chk"><b>验收：</b>线径足、皮厚均匀</p>
+</article><article class="card" data-id="E25" data-sub="6" data-opt="0" data-kw="XH2.54 端子线 2P 3P">
+<label class="head"><input type="checkbox" aria-label="勾选 端子线"><span class="nm">端子线</span><span class="price">¥6</span></label>
+<p class="spec">XH2.54 2P/3P/4P 各 5 条，长 150mm</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>1 套</span><span class="sub">小计 ¥6</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=XH2.54%20%E7%AB%AF%E5%AD%90%E7%BA%BF%202P%203P" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=XH2.54%20%E7%AB%AF%E5%AD%90%E7%BA%BF%202P%203P" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>—</p>
+<p class="chk"><b>验收：</b>压接到位、拉不掉</p>
+</article><article class="card" data-id="E26" data-sub="2" data-opt="0" data-kw="热缩管套装 彩色 绝缘">
+<label class="head"><input type="checkbox" aria-label="勾选 辅料"><span class="nm">辅料</span><span class="price">¥2</span></label>
+<p class="spec">热缩管套装 + 扎带 + 焊锡 + 助焊剂</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>1 套</span><span class="sub">小计 ¥2</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=%E7%83%AD%E7%BC%A9%E7%AE%A1%E5%A5%97%E8%A3%85%20%E5%BD%A9%E8%89%B2%20%E7%BB%9D%E7%BC%98" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%E7%83%AD%E7%BC%A9%E7%AE%A1%E5%A5%97%E8%A3%85%20%E5%BD%A9%E8%89%B2%20%E7%BB%9D%E7%BC%98" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>—</p>
+<p class="chk"><b>验收：</b>热缩比 ≥2:1</p>
+</article><article class="card" data-id="E27" data-sub="2.5" data-opt="0" data-kw="AO3400 SOT-23 贴片 MOS">
+<label class="head"><input type="checkbox" aria-label="勾选 MOS/阻容"><span class="nm">MOS/阻容</span><span class="price">¥2.5</span></label>
+<p class="spec">AO3400 SOT-23 ×10 + 0805 电阻电容包（10Ω~100kΩ）</p>
+<div class="meta"><span class="tag">A 主控与电源</span><span>1 套</span><span class="sub">小计 ¥2.5</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=AO3400%20SOT-23%20%E8%B4%B4%E7%89%87%20MOS" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=AO3400%20SOT-23%20%E8%B4%B4%E7%89%87%20MOS" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>—</p>
+<p class="chk"><b>验收：</b>丝印清晰、编带未受潮</p>
+</article></div></section><section><h2>B 驱动与执行器<span class="gsum">¥73</span></h2><div class="grid"><article class="card" data-id="E07" data-sub="22" data-opt="0" data-kw="N20 减速电机 6V 80转 微型">
+<label class="head"><input type="checkbox" aria-label="勾选 N20 减速电机"><span class="nm">N20 减速电机</span><span class="price">¥11</span></label>
+<p class="spec">N20 6V 1:80 无编码器，Ø3 D 轴，12×10×26mm</p>
+<div class="meta"><span class="tag">B 驱动与执行器</span><span>2 只</span><span class="sub">小计 ¥22</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=N20%20%E5%87%8F%E9%80%9F%E7%94%B5%E6%9C%BA%206V%2080%E8%BD%AC%20%E5%BE%AE%E5%9E%8B" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=N20%20%E5%87%8F%E9%80%9F%E7%94%B5%E6%9C%BA%206V%2080%E8%BD%AC%20%E5%BE%AE%E5%9E%8B" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>1:100（贴下限）；编码器版 +6/只</p>
+<p class="chk"><b>验收：</b>轴 D 型、空转电流 &lt;80mA</p>
+</article><article class="card" data-id="E08" data-sub="6" data-opt="0" data-kw="DRV8833 电机驱动模块">
+<label class="head"><input type="checkbox" aria-label="勾选 双路 H 桥"><span class="nm">双路 H 桥</span><span class="price">¥6</span></label>
+<p class="spec">DRV8833 模块 1.2A 连续/2A 峰值，2.7~10.8V</p>
+<div class="meta"><span class="tag">B 驱动与执行器</span><span>1 只</span><span class="sub">小计 ¥6</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=DRV8833%20%E7%94%B5%E6%9C%BA%E9%A9%B1%E5%8A%A8%E6%A8%A1%E5%9D%97" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=DRV8833%20%E7%94%B5%E6%9C%BA%E9%A9%B1%E5%8A%A8%E6%A8%A1%E5%9D%97" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>TB6612FNG（+2 元）</p>
+<p class="chk"><b>验收：</b>芯片丝印 DRV8833；无虚焊</p>
+</article><article class="card" data-id="E09" data-sub="28" data-opt="0" data-kw="MG90S 金属齿轮 舵机 9g 正品">
+<label class="head"><input type="checkbox" aria-label="勾选 颈部舵机"><span class="nm">颈部舵机</span><span class="price">¥14</span></label>
+<p class="spec">MG90S 金属齿 9g，1.8kg·cm，22.8×12.2×22.5mm</p>
+<div class="meta"><span class="tag">B 驱动与执行器</span><span>2 只</span><span class="sub">小计 ¥28</span><span class="u299">299档 ¥17</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=MG90S%20%E9%87%91%E5%B1%9E%E9%BD%BF%E8%BD%AE%20%E8%88%B5%E6%9C%BA%209g%20%E6%AD%A3%E5%93%81" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=MG90S%20%E9%87%91%E5%B1%9E%E9%BD%BF%E8%BD%AE%20%E8%88%B5%E6%9C%BA%209g%20%E6%AD%A3%E5%93%81" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>E09U MG90D（299 档）；SG90 仅验证</p>
+<p class="chk"><b>验收：</b>拆盖看金属齿；称重 13.4g</p>
+</article><article class="card" data-id="S01" data-sub="9" data-opt="0" data-kw="684ZZ 轴承 4x9x4">
+<label class="head"><input type="checkbox" aria-label="勾选 轴承"><span class="nm">轴承</span><span class="price">¥1.1</span></label>
+<p class="spec">684ZZ 4×9×4mm（惰轮/驱动轮）</p>
+<div class="meta"><span class="tag">B 驱动与执行器</span><span>8 只</span><span class="sub">小计 ¥9</span><span class="tag">二批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=684ZZ%20%E8%BD%B4%E6%89%BF%204x9x4" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=684ZZ%20%E8%BD%B4%E6%89%BF%204x9x4" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>铜套（-6 元，寿命短）</p>
+<p class="chk"><b>验收：</b>手转顺滑无沙沙；8 只全检</p>
+</article><article class="card" data-id="S02" data-sub="5" data-opt="0" data-kw="3mm 不锈钢 光轴 100mm">
+<label class="head"><input type="checkbox" aria-label="勾选 轴"><span class="nm">轴</span><span class="price">¥2.5</span></label>
+<p class="spec">Ø3mm 不锈钢光轴 100mm</p>
+<div class="meta"><span class="tag">B 驱动与执行器</span><span>2 只</span><span class="sub">小计 ¥5</span><span class="tag">二批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=3mm%20%E4%B8%8D%E9%94%88%E9%92%A2%20%E5%85%89%E8%BD%B4%20100mm" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=3mm%20%E4%B8%8D%E9%94%88%E9%92%A2%20%E5%85%89%E8%BD%B4%20100mm" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>碳纤轴（+2 元）</p>
+<p class="chk"><b>验收：</b>直线度目测；端面平整</p>
+</article><article class="card" data-id="S04" data-sub="3" data-opt="0" data-kw="铜套 轴套 3mm 内径">
+<label class="head"><input type="checkbox" aria-label="勾选 轴套"><span class="nm">轴套</span><span class="price">¥3</span></label>
+<p class="spec">铜套 Ø3 内 ×Ø6 外 ×4，10 只</p>
+<div class="meta"><span class="tag">B 驱动与执行器</span><span>1 套</span><span class="sub">小计 ¥3</span><span class="tag">二批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=%E9%93%9C%E5%A5%97%20%E8%BD%B4%E5%A5%97%203mm%20%E5%86%85%E5%BE%84" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%E9%93%9C%E5%A5%97%20%E8%BD%B4%E5%A5%97%203mm%20%E5%86%85%E5%BE%84" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>—</p>
+<p class="chk"><b>验收：</b>内径过 Ø3 轴不旷</p>
+</article></div></section><section><h2>C 音频与感知<span class="gsum">¥40</span></h2><div class="grid"><article class="card" data-id="E04" data-sub="8" data-opt="0" data-kw="INMP441 麦克风模块 I2S 数字">
+<label class="head"><input type="checkbox" aria-label="勾选 I2S 数字麦"><span class="nm">I2S 数字麦</span><span class="price">¥8</span></label>
+<p class="spec">INMP441 模块 3.3V 24bit SNR61dB，L/R 接地选左</p>
+<div class="meta"><span class="tag">C 音频与感知</span><span>1 只</span><span class="sub">小计 ¥8</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=INMP441%20%E9%BA%A6%E5%85%8B%E9%A3%8E%E6%A8%A1%E5%9D%97%20I2S%20%E6%95%B0%E5%AD%97" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=INMP441%20%E9%BA%A6%E5%85%8B%E9%A3%8E%E6%A8%A1%E5%9D%97%20I2S%20%E6%95%B0%E5%AD%97" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>ICS-43434（+2）；SPH0645（+1，低 3dB）</p>
+<p class="chk"><b>验收：</b>安静房录音 −26dBFS、底噪 −90dBFS</p>
+</article><article class="card" data-id="E05" data-sub="9" data-opt="0" data-kw="MAX98357 I2S 功放模块">
+<label class="head"><input type="checkbox" aria-label="勾选 I2S 功放"><span class="nm">I2S 功放</span><span class="price">¥9</span></label>
+<p class="spec">MAX98357A 模块 5V 3.2W@4Ω，含 SD_MODE</p>
+<div class="meta"><span class="tag">C 音频与感知</span><span>1 只</span><span class="sub">小计 ¥9</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=MAX98357%20I2S%20%E5%8A%9F%E6%94%BE%E6%A8%A1%E5%9D%97" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=MAX98357%20I2S%20%E5%8A%9F%E6%94%BE%E6%A8%A1%E5%9D%97" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>PCM5102+PAM8403（+6，体积 2 倍）</p>
+<p class="chk"><b>验收：</b>只接三线能响（防 PAM8403 冒充）</p>
+</article><article class="card" data-id="E06" data-sub="10" data-opt="0" data-kw="28mm 4欧3W 腔体喇叭 带音腔">
+<label class="head"><input type="checkbox" aria-label="勾选 喇叭"><span class="nm">喇叭</span><span class="price">¥10</span></label>
+<p class="spec">Ø28mm 4Ω 3W 全频 + 后腔吸音棉（腔 30×30×14）</p>
+<div class="meta"><span class="tag">C 音频与感知</span><span>1 只</span><span class="sub">小计 ¥10</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=28mm%204%E6%AC%A73W%20%E8%85%94%E4%BD%93%E5%96%87%E5%8F%AD%20%E5%B8%A6%E9%9F%B3%E8%85%94" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=28mm%204%E6%AC%A73W%20%E8%85%94%E4%BD%93%E5%96%87%E5%8F%AD%20%E5%B8%A6%E9%9F%B3%E8%85%94" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>Ø20 4Ω 2W（-3 元，仅空间告急）</p>
+<p class="chk"><b>验收：</b>外径 ≤28.5；阻抗 4Ω</p>
+</article><article class="card" data-id="E18" data-sub="7" data-opt="0" data-kw="TCRT5000 循迹传感器模块">
+<label class="head"><input type="checkbox" aria-label="勾选 防跌传感器"><span class="nm">防跌传感器</span><span class="price">¥3.5</span></label>
+<p class="spec">TCRT5000 模块（LM393，3.3V，去壳裸装）</p>
+<div class="meta"><span class="tag">C 音频与感知</span><span>2 只</span><span class="sub">小计 ¥7</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=TCRT5000%20%E5%BE%AA%E8%BF%B9%E4%BC%A0%E6%84%9F%E5%99%A8%E6%A8%A1%E5%9D%97" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=TCRT5000%20%E5%BE%AA%E8%BF%B9%E4%BC%A0%E6%84%9F%E5%99%A8%E6%A8%A1%E5%9D%97" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>裸 TCRT+2 电阻（-3 元，省 20mm）</p>
+<p class="chk"><b>验收：</b>白/黑翻转正常；去壳后 ≤32×14</p>
+</article><article class="card" data-id="E19" data-sub="2" data-opt="0" data-kw="5mm 暖白 高亮 LED 草帽">
+<label class="head"><input type="checkbox" aria-label="勾选 眼灯"><span class="nm">眼灯</span><span class="price">¥0.5</span></label>
+<p class="spec">5mm 暖白高亮 LED（Vf 3.0~3.2V，20mA）</p>
+<div class="meta"><span class="tag">C 音频与感知</span><span>4 只</span><span class="sub">小计 ¥2</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=5mm%20%E6%9A%96%E7%99%BD%20%E9%AB%98%E4%BA%AE%20LED%20%E8%8D%89%E5%B8%BD" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=5mm%20%E6%9A%96%E7%99%BD%20%E9%AB%98%E4%BA%AE%20LED%20%E8%8D%89%E5%B8%BD" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>WS2812B（+1，需电平转换）</p>
+<p class="chk"><b>验收：</b>点亮色温一致</p>
+</article><article class="card" data-id="E20" data-sub="1" data-opt="0" data-kw="RGB 共阳 4脚 LED 5mm">
+<label class="head"><input type="checkbox" aria-label="勾选 状态灯"><span class="nm">状态灯</span><span class="price">¥1</span></label>
+<p class="spec">RGB 共阳 4 脚 5mm + 3×1k 限流</p>
+<div class="meta"><span class="tag">C 音频与感知</span><span>1 套</span><span class="sub">小计 ¥1</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=RGB%20%E5%85%B1%E9%98%B3%204%E8%84%9A%20LED%205mm" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=RGB%20%E5%85%B1%E9%98%B3%204%E8%84%9A%20LED%205mm" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>单颗 WS2812（+1，3.3V 偏暗）</p>
+<p class="chk"><b>验收：</b>三色独立可控</p>
+</article><article class="card" data-id="E21" data-sub="3" data-opt="0" data-kw="6x6x5 轻触开关 四脚">
+<label class="head"><input type="checkbox" aria-label="勾选 按键"><span class="nm">按键</span><span class="price">¥0.8</span></label>
+<p class="spec">6×6×5 轻触 ×4（BOOT/复位/备用×2）</p>
+<div class="meta"><span class="tag">C 音频与感知</span><span>4 只</span><span class="sub">小计 ¥3</span><span class="tag">首批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=6x6x5%20%E8%BD%BB%E8%A7%A6%E5%BC%80%E5%85%B3%20%E5%9B%9B%E8%84%9A" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=6x6x5%20%E8%BD%BB%E8%A7%A6%E5%BC%80%E5%85%B3%20%E5%9B%9B%E8%84%9A" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>12×12 带帽（+1，手感更好）</p>
+<p class="chk"><b>验收：</b>四脚通断正常</p>
+</article></div></section><section><h2>D 结构与紧固<span class="gsum">¥30</span></h2><div class="grid"><article class="card" data-id="S03" data-sub="7" data-opt="0" data-kw="M2 M3 螺丝 套装 304 内六角">
+<label class="head"><input type="checkbox" aria-label="勾选 螺丝"><span class="nm">螺丝</span><span class="price">¥7</span></label>
+<p class="spec">M2×6/8/10 + M3×8/12 304 内六角套装（含螺母）</p>
+<div class="meta"><span class="tag">D 结构与紧固</span><span>1 套</span><span class="sub">小计 ¥7</span><span class="tag">二批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=M2%20M3%20%E8%9E%BA%E4%B8%9D%20%E5%A5%97%E8%A3%85%20304%20%E5%86%85%E5%85%AD%E8%A7%92" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=M2%20M3%20%E8%9E%BA%E4%B8%9D%20%E5%A5%97%E8%A3%85%20304%20%E5%86%85%E5%85%AD%E8%A7%92" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>—</p>
+<p class="chk"><b>验收：</b>数量对、无滑牙</p>
+</article><article class="card" data-id="S05" data-sub="15" data-opt="0" data-kw="PETG 耗材 1.75mm 1kg">
+<label class="head"><input type="checkbox" aria-label="勾选 PETG 耗材"><span class="nm">PETG 耗材</span><span class="price">¥15</span></label>
+<p class="spec">PETG 1.75mm 约 150g（实打 146.8g）</p>
+<div class="meta"><span class="tag">D 结构与紧固</span><span>1 套</span><span class="sub">小计 ¥15</span><span class="tag">二批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=PETG%20%E8%80%97%E6%9D%90%201.75mm%201kg" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=PETG%20%E8%80%97%E6%9D%90%201.75mm%201kg" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>树脂/尼龙（+15，R3 兜底）</p>
+<p class="chk"><b>验收：</b>线径 1.75±0.05、无受潮</p>
+</article><article class="card" data-id="S06" data-sub="8" data-opt="0" data-kw="TPU 95A 耗材 1.75mm">
+<label class="head"><input type="checkbox" aria-label="勾选 履带材料"><span class="nm">履带材料</span><span class="price">¥8</span></label>
+<p class="spec">TPU 95A 1.75mm（打 2 条履带）或 16mm 硅胶带</p>
+<div class="meta"><span class="tag">D 结构与紧固</span><span>1 套</span><span class="sub">小计 ¥8</span><span class="tag">二批</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=TPU%2095A%20%E8%80%97%E6%9D%90%201.75mm" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=TPU%2095A%20%E8%80%97%E6%9D%90%201.75mm" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>16mm 硅胶带+防滑（+5，R8 兜底）</p>
+<p class="chk"><b>验收：</b>硬度 95A；线径 1.75</p>
+</article></div></section><section><h2>E 工具与耗材<span class="gsum">¥73</span> <em>工具·不计入 285</em></h2><div class="grid"><article class="card opt" data-id="T01" data-sub="65" data-opt="1" data-kw="ESP32-S3-DevKitC-1 N16R8 官方">
+<label class="head"><input type="checkbox" aria-label="勾选 开发板"><span class="nm">开发板</span><span class="price">¥65</span></label>
+<p class="spec">ESP32-S3-DevKitC-1 N16R8（台面对比，**不计入整机**）</p>
+<div class="meta"><span class="tag">E 工具与耗材</span><span>1 块</span><span class="sub">小计 ¥65</span><span class="tag">首批·工具</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=ESP32-S3-DevKitC-1%20N16R8%20%E5%AE%98%E6%96%B9" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=ESP32-S3-DevKitC-1%20N16R8%20%E5%AE%98%E6%96%B9" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>兼容板（-20，USB 不稳）</p>
+<p class="chk"><b>验收：</b>USB 识别、PSRAM 8MB</p>
+</article><article class="card opt" data-id="T02" data-sub="8" data-opt="1" data-kw="CH340C USB转TTL 3.3V 5V">
+<label class="head"><input type="checkbox" aria-label="勾选 USB-TTL"><span class="nm">USB-TTL</span><span class="price">¥8</span></label>
+<p class="spec">CH340C 3.3V/5V 可切，带 DTR/RTS</p>
+<div class="meta"><span class="tag">E 工具与耗材</span><span>1 只</span><span class="sub">小计 ¥8</span><span class="tag">首批·工具</span></div>
+<div class="links"><a href="https://s.taobao.com/search?q=CH340C%20USB%E8%BD%ACTTL%203.3V%205V" target="_blank" rel="noopener">淘宝搜索</a><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=CH340C%20USB%E8%BD%ACTTL%203.3V%205V" target="_blank" rel="noopener">1688 搜索</a></div>
+<p class="alt"><b>备选/替代：</b>CP2102（+4）</p>
+<p class="chk"><b>验收：</b>3.3V 档输出 3.3±0.1</p>
+</article></div></section>
+</main>
+<footer>价格为 2026-12 目标价，不含邮，不会抓实时价。链接为<strong>关键词搜索</strong>，非具体商品/店铺。勾选状态只存在本机浏览器。</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+var KEY='walle-buy-v1', cards=[].slice.call(document.querySelectorAll('.card'));
+var st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){st={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function money(n){return '¥'+(Math.round(n*10)/10).toFixed(1).replace(/\.0$/,'');}
+function upd(){
+ var c=0,a=0,t=0;
+ cards.forEach(function(el){
+  var on=!!st[el.dataset.id];
+  el.querySelector('input').checked=on; el.classList.toggle('done',on);
+  if(el.dataset.opt==='0'){t++; if(on){c++; a+=parseFloat(el.dataset.sub);}}
+ });
+ document.getElementById('cnt').textContent=c; document.getElementById('tcnt').textContent=t;
+ document.getElementById('amt').textContent=money(a);
+ document.getElementById('bar').style.width=(a/267.5*100).toFixed(1)+'%';
+}
+cards.forEach(function(el){
+ var i=el.querySelector('input');
+ i.addEventListener('change',function(){st[el.dataset.id]=i.checked; save(); upd();});
+});
+document.getElementById('all').onclick=function(){cards.forEach(function(el){if(el.dataset.opt==='0')st[el.dataset.id]=true;});save();upd();};
+document.getElementById('none').onclick=function(){st={};save();upd();};
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._x);t._x=setTimeout(function(){t.classList.remove('on');},1600);}
+document.getElementById('copy').onclick=function(){
+ var kws=[],seen={};
+ cards.forEach(function(el){ if(st[el.dataset.id]){var k=el.dataset.kw; if(!seen[k]){seen[k]=1;kws.push(k);}} });
+ if(!kws.length){cards.forEach(function(el){var k=el.dataset.kw;if(!seen[k]){seen[k]=1;kws.push(k);}});}
+ var txt=kws.join('\n');
+ function done(){toast('已复制 '+kws.length+' 条关键词');}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(fb);}else{fb();}
+ function fb(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('复制失败，请长按选择');}document.body.removeChild(ta);}
+};
+upd();
+})();
+</script>
+</body>
+</html>
