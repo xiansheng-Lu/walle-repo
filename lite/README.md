@@ -23,6 +23,7 @@
 | 打印 | 24 件 / 11 种 / 177 min（单机，P1S 0.4 喷嘴） |
 | 固件 | **v0.2**：ESP-IDF **v5.3 编译通过（0 error / 0 warning）**，宿主机 **186 项测试全过**；**烧录与实机未验证** |
 | 开工包 | **START-HERE + 采购清单已就绪**：285 档物料 267.5 / 299 升级 +19 / 备件 48.5 单列 |
+| 验收/上电 | **到货验收与上电指南已就绪**（`incoming-inspection.md` / `bringup.md`，含 flash/monitor 脚本） |
 | 已知偏差 | **俯仰 −15° 会顶死 ≈0.3 mm**：装配后修 P05 法兰前缘 0.3~0.5 mm，或软件限位设 −12°（v1.3 唯一已知偏差） |
 
 ## 下一步
@@ -48,6 +49,8 @@
 | `docs/print-list-lite.md` / `.csv` | 24 件打印清单（材料/克重/时间/姿态） |
 | `print-pack-lite.zip` | **打印包**：24 个 STL + 清单 + `print-notes.md` |
 | `firmware/firmware-lite/README.md` | **固件 v0.2** 入口（分层、IDF 5.3 构建烧录、186 项宿主机测试、`FIRST_BUILD.md` 首编踩坑） |
+| `electronics/incoming-inspection.md` | **到货验收详细版**（12 类电控件，先测后焊/先测后上电） |
+| `firmware/firmware-lite/bringup.md` | **上电与首次点亮**（严格上电顺序 + `scripts/flash.sh` / `monitor.sh`） |
 | `structure/model/step/` | 11 件 STEP + `walle_lite_assembly.step` |
 | `structure/model/stl/` | 11 个唯一 STL（已按打印姿态摆好） |
 | `structure/renders/` | 等轴测 / 三视图 / 布局图 |

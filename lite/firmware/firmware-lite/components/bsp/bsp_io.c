@@ -134,7 +134,7 @@ esp_err_t bsp_init(void)
     pwm_init();
     input_init();
     adc_init();
-    ESP_LOGI(TAG, "bsp init done (%s)", "lite v0.1");
+    ESP_LOGI(TAG, "bsp init done (%s)", "lite v0.2");
     return ESP_OK;
 }
 

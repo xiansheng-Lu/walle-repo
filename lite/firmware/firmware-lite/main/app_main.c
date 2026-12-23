@@ -322,5 +322,5 @@ void app_main(void)
     xTaskCreatePinnedToCore(app_console_task, "con",3072, &s_ctx, 3, NULL, 0);
     xTaskCreatePinnedToCore(t_led,      "led",      2048, NULL,  2, NULL, 0);
 
-    ESP_LOGI(TAG, "lite v0.1 boot, 10 tasks");
+    ESP_LOGI(TAG, "lite v0.2 boot, 10 tasks");
 }
